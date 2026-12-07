@@ -1210,29 +1210,10 @@ function updateRevenueKPIs() {
 }
 
 // ── BOOKINGS ─────────────────────────────────────────────────
-// Today is April 20, 2026. Javier is IN HOUSE (Apr 18–24).
-var BOOKINGS = [
-  {guest:'Kyra Parks',          code:'HM9JKW',  ci:'2026-01-30',co:'2026-02-01',nights:2, payout:342,     status:'past',      guests:1},
-  {guest:'Sebastien Dagist',    code:'HMWFAE',  ci:'2026-02-01',co:'2026-02-03',nights:2, payout:342,     status:'past',      guests:1},
-  {guest:'Camille (Internal)',  code:'HM-INT',  ci:'2026-02-08',co:'2026-02-09',nights:1, payout:25,      status:'past',      guests:1},
-  {guest:'Arinze Agu',          code:'HM-',     ci:'2026-02-13',co:'2026-02-15',nights:2, payout:540,     status:'past',      guests:2},
-  {guest:'Elizabeth Adeoye',    code:'HM-',     ci:'2026-02-21',co:'2026-02-23',nights:2, payout:349,     status:'past',      guests:1},
-  {guest:'Ziv Wu',              code:'HMWFAE9', ci:'2026-02-23',co:'2026-03-02',nights:7, payout:888,     status:'past',      guests:2},
-  {guest:'Alandra Ortiz-Torres',code:'HMY43F',  ci:'2026-03-06',co:'2026-03-08',nights:2, payout:330,     status:'past',      guests:1},
-  {guest:'Dezmon Criss-Barnard',code:'HMJJQY',  ci:'2026-03-10',co:'2026-03-13',nights:3, payout:379.75,  status:'past',      guests:3},
-  {guest:'Nida Mitha',          code:'HM85A5',  ci:'2026-03-13',co:'2026-03-15',nights:2, payout:434.56,  status:'past',      guests:2},
-  {guest:'DeJa Scarlet',        code:'HM98QB',  ci:'2026-03-13',co:'2026-03-17',nights:4, payout:0,       status:'cancelled', guests:4, cancelledBy:'guest'},
-  {guest:'Tevfik Vatansever',   code:'HMKNEC',  ci:'2026-03-15',co:'2026-03-22',nights:7, payout:923.88,  status:'past',      guests:3},
-  {guest:'Kendal Brame',        code:'HMCJDR',  ci:'2026-03-25',co:'2026-03-28',nights:3, payout:539,     status:'past',      guests:1},
-  {guest:'Nadia Frison',        code:'HMJAXK',  ci:'2026-03-30',co:'2026-04-09',nights:10,payout:1944.85, status:'past',      guests:2},
-  {guest:'Lauren Dilworth',     code:'HMT5PT',  ci:'2026-04-09',co:'2026-04-12',nights:3, payout:527.68,  status:'cancelled', guests:2, cancelledBy:'guest'},
-  {guest:'Javier Rodriguez',    code:'HMXCJA',  ci:'2026-04-18',co:'2026-04-24',nights:6, payout:1194.07, status:'current',   guests:2},
-  {guest:'Shemshia Denson',     code:'HMWZA2',  ci:'2026-04-24',co:'2026-04-28',nights:4, payout:0,       status:'cancelled', guests:2, cancelledBy:'airbnb'},
-  {guest:'Promise Hayes',       code:'HMBQQD',  ci:'2026-04-25',co:'2026-04-27',nights:2, payout:0,       status:'cancelled', guests:2, cancelledBy:'guest'},
-  {guest:'Chengyue Qian',       code:'HM9PRP',  ci:'2026-05-10',co:'2026-05-13',nights:3, payout:689.67,  status:'confirmed', guests:2},
-  {guest:'Ryann Lollar',        code:'HM95EM',  ci:'2026-05-16',co:'2026-05-18',nights:2, payout:430.68,  status:'confirmed', guests:3},
-  {guest:'Moo Mcallister',      code:'HMWZ9H',  ci:'2026-06-05',co:'2026-06-07',nights:2, payout:401,     status:'confirmed', guests:2},
-];
+// Live only: bookings arrive from the Apps Script feed (applyBookings).
+// No seed data: a baked sample array (removed Dec 7, 2026) once kept an
+// April guest flagged 'current' on screen whenever the feed had not landed.
+var BOOKINGS = [];
 
 // ── HELPERS ──────────────────────────────────────────────────
 function _d(s) { var p=s.split('-'); return new Date(parseInt(p[0]),parseInt(p[1])-1,parseInt(p[2])); }
@@ -1811,17 +1792,9 @@ function initCharts() {
 }
 
 // ── REVIEWS ───────────────────────────────────────────────────
-var REVIEWS = [
-  {guest:'Alandra Ortiz-Torres',loc:'Burlington, NJ', date:'Mar 6-8',  nights:2, stars:5, body:'I absolutely enjoyed my stay. Hope to stay again!', tags:['Spotless furniture & linens','Free of clutter','Pristine kitchen']},
-  {guest:'Arinze Agu',          loc:'New York, NY',   date:'Feb 13-15',nights:2, stars:5, body:'Beautiful experience. Great location, affable host and clean spaces.', tags:['Free of clutter','Squeaky-clean bathroom']},
-  {guest:'Elizabeth Adeoye',    loc:'',               date:'Feb 21-23',nights:2, stars:1, body:'', tags:[], hostResponse:'Response submitted.'},
-  {guest:'Sebastien Dagist',    loc:'',               date:'Feb 1-3',  nights:2, stars:5, body:'Wonderful stay at Camichino.', tags:[]},
-  {guest:'Kyra Parks',          loc:'',               date:'Jan 30',   nights:2, stars:5, body:'Great experience, highly recommend.', tags:[]},
-  {guest:'Dezmon Criss-Barnard',loc:'New York, NY',   date:'Mar 10-13',nights:3, stars:5, body:'Amazing place, exactly as described. Will definitely be back!', tags:['Free of clutter','Pristine kitchen']},
-  {guest:'Nida Mitha',          loc:'New Jersey',     date:'Mar 13-15',nights:2, stars:4, body:'We loved the place a lot!! Great host, very communicative.', tags:[]},
-  {guest:'Tevfik Vatansever',   loc:'New York, NY',   date:'Mar 15-22',nights:7, stars:5, body:'The word hygge comes to mind - a cozy, welcoming retreat that felt like home.', tags:['Spotless furniture & linens','Free of clutter']},
-  {guest:'Kendal Brame',        loc:'',               date:'Mar 25-28',nights:3, stars:5, body:'Beautiful space, incredible design. Felt like a boutique hotel.', tags:['Looked like the photos','Pristine kitchen']},
-];
+// Live only: reviews arrive from the Apps Script feed (applyReviewsFeed).
+// No seed data (removed Dec 7, 2026, same fix as the BOOKINGS seed).
+var REVIEWS = [];
 
 // Live-updated from Airbnb listing via Apps Script proxy on every page load.
 // Values below are fallbacks if the scraper fails.
