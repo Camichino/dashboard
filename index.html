@@ -339,16 +339,16 @@ document.addEventListener('DOMContentLoaded', function() {
         <div id="today-dt"></div>
       </div>
       <div style="text-align:right">
-        <div class="tpc-l" style="color:var(--taupe)">World Cup countdown</div>
-        <div id="wc-days" style="font-family:'Bodoni Moda',serif;font-size:38px;color:var(--gold);line-height:1"></div>
-        <div style="font-size:10px;color:var(--taupe)">days · Jul 18, 2026</div>
+        <div class="tpc-l" style="color:var(--taupe)">Airbnb Rating</div>
+        <div id="hdr-rating" style="font-family:'Bodoni Moda',serif;font-size:38px;color:var(--gold);line-height:1">—</div>
+        <div style="font-size:10px;color:var(--taupe)" id="hdr-rating-sub">official · Airbnb</div>
       </div>
     </div>
     <div class="tp-grid">
       <div class="tpc"><div class="tpc-l">Check-ins</div><div class="tpc-v" id="ov-ci">—</div></div>
       <div class="tpc"><div class="tpc-l">Check-outs</div><div class="tpc-v" id="ov-co">—</div></div>
       <div class="tpc"><div class="tpc-l">In House</div><div class="tpc-v" id="ov-ih">—</div></div>
-      <div class="tpc"><div class="tpc-l" id="kpi-mtd-label">Mar Rev</div><div class="tpc-v gr" id="kpi-mtd">$4,676</div></div>
+      <div class="tpc"><div class="tpc-l" id="kpi-mtd-label">Month Rev</div><div class="tpc-v gr" id="kpi-mtd">—</div></div>
       <div class="tpc">
         <div class="tpc-l">Reserve Fund</div>
         <div class="tpc-v gd" id="ov-reserve">—</div>
@@ -389,21 +389,21 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="g4" style="margin-bottom:18px">
     <div class="card" style="border-left:3px solid var(--green)">
       <div class="cl">Actualized Revenue</div>
-      <div class="cv green" id="kpi-actrev">$2,897</div>
-      <div class="cs" id="kpi-actrev-sub">7 payouts confirmed</div>
+      <div class="cv green" id="kpi-actrev">—</div>
+      <div class="cs" id="kpi-actrev-sub">Syncing…</div>
       <div class="badge bg">✓ Received</div>
     </div>
     <div class="card">
       <div class="cl">Occupancy (30d)</div>
-      <div class="cv green" data-live="your-occ-30" id="kpi-occ">61%</div>
-      <div class="cs">vs <span data-live="mkt-occ-30">26%</span> market</div>
+      <div class="cv green" data-live="your-occ-30" id="kpi-occ">—</div>
+      <div class="cs">vs <span data-live="mkt-occ-30">—</span> market</div>
       <div class="badge bg" id="kpi-occ-badge">↑ Outperforming</div>
     </div>
     <div class="card">
       <div class="cl">Current Base Rate</div>
-      <div class="cv" data-live="price-base">$192</div>
-      <div class="cs">Floor <span data-live="price-floor">$195</span> · Rec <span data-live="rec-base">$247</span></div>
-      <div class="badge bw" id="kpi-rec-base">Rec: $247</div>
+      <div class="cv" data-live="price-base">—</div>
+      <div class="cs">Floor <span data-live="price-floor">—</span> · Rec <span data-live="rec-base">—</span></div>
+      <div class="badge bw" id="kpi-rec-base">Rec: —</div>
     </div>
     <div class="card" style="border-left:3px solid var(--ox)">
       <div class="cl">Cancellation Rate</div>
@@ -453,11 +453,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- ════════════════ PERFORMANCE ════════════════ -->
 <div class="page" id="page-performance">
-  <div class="ph"><div class="ph-title">Performance</div><div class="ph-r" id="perf-range">Jan 1 – today, 2026</div></div>
+  <div class="ph"><div class="ph-title">Performance</div><div class="ph-r" id="perf-range">Jan 1 – today</div></div>
   <div class="g4" style="margin-bottom:20px">
     <div class="card"><div class="cl">Total Bookings (YTD)</div><div class="cv" id="perf-bk">—</div><div class="cs" id="perf-bk-sub">—</div></div>
     <div class="card"><div class="cl">Total Nights Sold</div><div class="cv" id="perf-nights">—</div><div class="cs">Confirmed bookings only</div></div>
-    <div class="card"><div class="cl">Avg Booking Window</div><div class="cv">46 <span style="font-size:18px">days</span></div><div class="cs">Days from booking to check-in</div></div>
+    <div class="card"><div class="cl">Avg Booking Window</div><div class="cv" id="perf-abw">—</div><div class="cs" id="perf-abw-sub">Booking dates not yet tracked</div></div>
     <div class="card"><div class="cl">Avg Length of Stay</div><div class="cv" id="perf-los">—</div><div class="cs">Target: 3+ nights</div></div>
   </div>
   <div class="sec">Occupancy vs Market — Live from PriceLabs</div>
@@ -492,7 +492,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- ════════════════ FINANCES ════════════════ -->
 <div class="page" id="page-finances">
-  <div class="ph"><div class="ph-title">Finances</div><div class="ph-r">2026</div></div>
+  <div class="ph"><div class="ph-title">Finances</div><div class="ph-r" id="fin-year">2026</div></div>
   <div class="ftabs">
     <div class="fbt on" onclick="finTab('business',this)">Business Expenses</div>
     <div class="fbt" onclick="finTab('personal',this)">Balances & Home Bills</div>
@@ -534,7 +534,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
         <div>
           <div style="font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ox);margin-bottom:4px">Keeper Tax Sync</div>
-          <div id="keeper-st" style="font-size:12px;color:var(--taupe)">6 emails · Mar 9 to Apr 13, 2026 · 37 expenses</div>
+          <div id="keeper-st" style="font-size:12px;color:var(--taupe)">Keeper Sheet · tap Sync to load live expenses</div>
         </div>
         <button id="keeper-btn" onclick="syncKeeper()" style="background:var(--ox);color:var(--cream);border:none;border-radius:6px;padding:10px 18px;font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;touch-action:manipulation;white-space:nowrap">Sync from Keeper</button>
       </div>
@@ -661,25 +661,20 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="fg"><label class="fl">Federal Rate (%)</label><input type="number" id="tax-fed" value="22" step="0.1" oninput="calcTax()"></div>
         <div class="fg"><label class="fl">NJ State Rate (%)</label><input type="number" id="tax-state" value="6.37" step="0.1" oninput="calcTax()"></div>
         <div class="fg"><label class="fl">SE Tax (%)</label><input type="number" id="tax-se" value="0" step="0.1" oninput="calcTax()"><div style="font-size:10px;color:var(--taupe);margin-top:3px">Usually 0% for passive rental</div></div>
-        <div class="fg"><label class="fl">Gross Airbnb Income ($)</label><input type="number" id="tax-inc" value="2897" step="1" oninput="calcTax()"></div>
+        <div class="fg"><label class="fl">Gross Airbnb Income ($)</label><input type="number" id="tax-inc" value="0" step="1" oninput="this.dataset.edited='1';calcTax()"></div>
       </div>
     </div>
     <div class="g4" style="margin-bottom:20px">
-      <div class="card"><div class="cl">Gross Income</div><div class="cv" id="tax-gross">$2,897</div><div class="cs">Payouts received YTD</div></div>
+      <div class="card"><div class="cl">Gross Income</div><div class="cv" id="tax-gross">—</div><div class="cs">Payouts received YTD</div></div>
       <div class="card"><div class="cl">Combined Rate</div><div class="cv" id="tax-rate">28.4%</div><div class="cs" id="tax-rate-s">Federal + NJ State</div></div>
-      <div class="card" style="border-left:3px solid var(--ox)"><div class="cl">Estimated Owed</div><div class="cv red" id="tax-owed">$823</div><div class="cs">Set aside now</div><div class="badge br">Reserve this</div></div>
-      <div class="card"><div class="cl">After-Tax Net</div><div class="cv green" id="tax-net">$2,074</div><div class="cs">What you keep</div></div>
+      <div class="card" style="border-left:3px solid var(--ox)"><div class="cl">Estimated Owed</div><div class="cv red" id="tax-owed">—</div><div class="cs">Set aside now</div><div class="badge br">Reserve this</div></div>
+      <div class="card"><div class="cl">After-Tax Net</div><div class="cv green" id="tax-net">—</div><div class="cs">What you keep</div></div>
     </div>
-    <div class="sec">Quarterly Schedule 2026</div>
+    <div class="sec" id="qtr-title">Quarterly Schedule</div>
     <div class="card" style="padding:0;overflow:hidden">
       <table>
         <thead><tr><th>Quarter</th><th>Due Date</th><th>Income Period</th><th>Est. Payment</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr style="background:#fdf8f8"><td class="flag-r">Q1 2026</td><td class="flag-r">Apr 15, 2026</td><td style="font-size:11px">Jan–Mar</td><td class="flag-r" id="q1-est">—</td><td><span class="pill pill-r">Due Soon</span></td></tr>
-          <tr><td>Q2 2026</td><td>Jun 16, 2026</td><td style="font-size:11px">Apr–May</td><td id="q2-est">—</td><td><span class="pill pill-w">Upcoming</span></td></tr>
-          <tr><td>Q3 2026</td><td>Sep 15, 2026</td><td style="font-size:11px">Jun–Aug</td><td id="q3-est">—</td><td><span class="pill pill-w">Upcoming</span></td></tr>
-          <tr><td>Q4 2026</td><td>Jan 15, 2027</td><td style="font-size:11px">Sep–Dec</td><td id="q4-est">—</td><td><span class="pill pill-b">Future</span></td></tr>
-        </tbody>
+        <tbody id="qtr-tbody"></tbody>
       </table>
       <div style="padding:9px 14px;background:var(--surface);border-top:1px solid var(--border);font-size:11px;color:var(--taupe)">IRS Form 1040-ES · NJ-1040-ES for state · Consult CPA before filing.</div>
     </div>
@@ -687,6 +682,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   <!-- ASSETS -->
   <div class="ftc" id="ftc-assets">
+    <div style="font-size:11px;color:var(--taupe);margin-bottom:12px">Reference data · 2026 tax year · as of Jan 2026 — these are fixed filing figures, not live data.</div>
     <div class="g3" style="margin-bottom:16px">
       <div class="card"><div class="cl">Purchase Price</div><div class="cv">$1,050,000</div><div class="cs">Jan 2026 · FHA Loan</div></div>
       <div class="card"><div class="cl">Depreciable Basis (Rental)</div><div class="cv" style="color:#7a5a9a">$391,395</div><div class="cs">Building value × 50% rental</div></div>
@@ -707,9 +703,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <tbody>
           <tr><td>Q1 2026 (Feb 1)</td><td>$2,292.48</td><td>2026 quarterly rate</td><td><span class="pill pill-g">✓ Paid</span></td></tr>
           <tr style="background:#fdf8f0"><td class="flag-w">Q2 2026 (May 1)</td><td class="flag-w">$2,292.48</td><td class="flag-w">Due May 1</td><td><span class="pill pill-w">Open</span></td></tr>
+          <tr><td>Q3 2026 (Aug 1)</td><td>$2,292.48</td><td>2026 quarterly rate</td><td>Not recorded</td></tr>
+          <tr><td>Q4 2026 (Nov 1)</td><td>$2,292.48</td><td>2026 quarterly rate</td><td>Not recorded</td></tr>
         </tbody>
       </table>
-      <div style="padding:9px 14px;background:var(--surface);border-top:1px solid var(--border);font-size:11px;color:var(--taupe)">Pre-abatement escrow collected $1,708.15/month vs. actual $764.16/month owed — overcollection explains the escrow refund received.</div>
+      <div style="padding:9px 14px;background:var(--surface);border-top:1px solid var(--border);font-size:11px;color:var(--taupe)">Table as of April 2026 — payment status for Q2–Q4 2026 has not been recorded yet. Pre-abatement escrow collected $1,708.15/month vs. actual $764.16/month owed — overcollection explains the escrow refund received.</div>
     </div>
   </div>
 </div>
@@ -719,20 +717,20 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="ph"><div class="ph-title">Reviews</div><div class="ph-r" id="rv-sync-ts">Live from Gmail · ↻ Sync to refresh</div></div>
   <div style="display:grid;grid-template-columns:auto 1fr;gap:22px;margin-bottom:24px;align-items:start">
     <div class="card" style="padding:26px 30px;text-align:center;min-width:170px">
-      <div style="font-family:'Bodoni Moda',serif;font-size:64px;font-weight:300;line-height:1;color:var(--brown)" id="rv-score">4.33</div>
+      <div style="font-family:'Bodoni Moda',serif;font-size:64px;font-weight:300;line-height:1;color:var(--brown)" id="rv-score">—</div>
       <div style="color:var(--gold);font-size:17px;margin:6px 0">★★★★<span style="color:var(--border)">★</span></div>
-      <div style="font-size:11px;color:var(--taupe)" id="rv-count">6 reviews · 2026</div>
+      <div style="font-size:11px;color:var(--taupe)" id="rv-count">Syncing…</div>
       <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
         <div style="font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:5px">Superhost Target</div>
-        <div class="pbar"><div class="pfill gold" id="superhost-bar" style="width:54%"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--taupe);margin-top:4px"><span id="superhost-current">4.33</span><span>4.8 needed</span></div>
+        <div class="pbar"><div class="pfill gold" id="superhost-bar" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--taupe);margin-top:4px"><span id="superhost-current">—</span><span>4.8 needed</span></div>
       </div>
     </div>
     <div>
       <div class="g3" style="margin-bottom:12px">
-        <div class="card"><div class="cl">5-Star Rate</div><div class="cv green" id="rv-5star">83%</div><div class="cs" id="rv-5star-s">5 of 6 reviews</div></div>
-        <div class="card"><div class="cl">Check-in Rating</div><div class="cv green">5.0★</div><div class="cs">Highest category</div></div>
-        <div class="card" style="border-left:3px solid var(--taupe)"><div class="cl">Low Review</div><div class="cv warn sm">1★ — Elizabeth</div><div class="cs">Feb 21–23 · Response submitted ✓</div></div>
+        <div class="card"><div class="cl">5-Star Rate</div><div class="cv green" id="rv-5star">—</div><div class="cs" id="rv-5star-s">Syncing…</div></div>
+        <div class="card"><div class="cl">Check-in Rating</div><div class="cv green" id="rv-checkin">—</div><div class="cs" id="rv-checkin-sub">From Airbnb · live</div></div>
+        <div class="card" style="border-left:3px solid var(--taupe)"><div class="cl">Low Review</div><div class="cv warn sm" id="rv-low">—</div><div class="cs" id="rv-low-sub">Syncing…</div></div>
       </div>
       <div class="alert a-g" id="path-alert"><span class="ai">→</span><div id="path-alert-text">Loading…</div></div>
     </div>
@@ -775,9 +773,9 @@ document.addEventListener('DOMContentLoaded', function() {
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:24px">
     <div class="card" style="padding:18px 22px">
       <div class="cl">Hosting Tenure</div>
-      <div class="cv sm" id="ten-months">5 mo</div>
+      <div class="cv sm" id="ten-months">—</div>
       <div class="cs" id="ten-sub">to 1-yr Superhost eligibility</div>
-      <div class="pbar" style="margin-top:10px"><div class="pfill gold" id="ten-bar" style="width:42%"></div></div>
+      <div class="pbar" style="margin-top:10px"><div class="pfill gold" id="ten-bar" style="width:0%"></div></div>
     </div>
     <div class="card" style="padding:18px 22px;border-left:3px solid var(--green)">
       <div class="cl">5-Star Streak</div>
@@ -870,11 +868,12 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- COMP SET -->
     <div class="mtp" id="mtp-comp">
       <div class="m-sec">Comparable Properties — Bayonne / Jersey City 2BR</div>
+      <div style="font-size:11px;color:#6a6260;margin-bottom:10px">Your row is live from PriceLabs (base price · next-30-day occupancy). The other rows are static estimates compiled Apr 2026 — not live data.</div>
       <div class="mc" style="padding:0;overflow:hidden">
         <table style="color:#eeeae4">
           <thead><tr style="background:#1e1b18"><th style="color:var(--gold)">Property</th><th style="color:var(--gold)">Est. ADR</th><th style="color:var(--gold)">Est. Occ</th><th style="color:var(--gold)">Key Advantage</th><th style="color:var(--gold)">vs Camichino</th></tr></thead>
           <tbody>
-            <tr style="background:rgba(200,169,110,.08)"><td style="color:var(--gold);font-weight:500">Camichino ★</td><td style="color:var(--gold)">$192</td><td style="color:var(--gold)">61%</td><td style="color:var(--gold)">Design + parking + office</td><td>—</td></tr>
+            <tr style="background:rgba(200,169,110,.08)"><td style="color:var(--gold);font-weight:500">Camichino ★</td><td style="color:var(--gold)"><span data-live="price-base">—</span></td><td style="color:var(--gold)"><span data-live="your-occ-30">—</span></td><td style="color:var(--gold)">Design + parking + office</td><td>—</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>2BR Bayonne Hudson St</td><td>$145–165</td><td>~35%</td><td>Lower price point</td><td style="color:#6ab88a">↑ +$30–47 ADR</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>Jersey City 2BR Downtown</td><td>$175–210</td><td>~40%</td><td>NYC proximity</td><td style="color:var(--gold)">Comparable</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>Hoboken 2BR</td><td>$200–240</td><td>~38%</td><td>Brand recognition</td><td style="color:#6ab88a">↑ Higher occ</td></tr>
@@ -885,7 +884,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <!-- SEASONAL -->
     <div class="mtp" id="mtp-seasonal">
-      <div class="m-sec">2026 Seasonal Pricing Strategy</div>
+      <div class="m-sec">Seasonal Pricing Strategy · 2026 plan (reference)</div>
       <div class="mc" style="padding:0;overflow:hidden">
         <table style="color:#eeeae4">
           <thead><tr style="background:#1e1b18"><th style="color:var(--gold)">Month</th><th style="color:var(--gold)">Market ADR Range</th><th style="color:var(--gold)">Camichino Target</th><th style="color:var(--gold)">Est. Occ</th><th style="color:var(--gold)">Strategy Notes</th></tr></thead>
@@ -893,7 +892,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr style="border-top:1px solid #2a2522"><td>Jan–Feb</td><td>$120–145</td><td>$165–180</td><td>20–35%</td><td>Slow season · Accept longer stays</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>Mar–Apr</td><td>$145–175</td><td>$185–220</td><td>45–65%</td><td>Spring travel · NYC events</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>May–Jun</td><td>$160–195</td><td>$210–240</td><td>50–70%</td><td>Graduation season · Raise floor to $210</td></tr>
-            <tr style="border-top:1px solid #2a2522;background:rgba(200,169,110,.08)"><td style="color:var(--gold);font-weight:500">Jul 18–22 ⚽</td><td style="color:var(--gold)">Market irrelevant</td><td style="color:var(--gold);font-weight:500">$1,500/night</td><td style="color:var(--gold)">100%</td><td style="color:var(--gold)">World Cup · MetLife · Locked</td></tr>
+            
             <tr style="border-top:1px solid #2a2522"><td>Jul (ex-WC)</td><td>$175–210</td><td>$220–280</td><td>55–70%</td><td>Summer peak · Post-FIFA at $450</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>Aug–Sep</td><td>$165–200</td><td>$210–250</td><td>50–65%</td><td>Late summer · Labor Day premium</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>Oct–Nov</td><td>$145–175</td><td>$185–220</td><td>40–55%</td><td>Fall travel · NYC marathon week</td></tr>
@@ -994,9 +993,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 
-<script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-
-<script async src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
 // ═══════════════════════════════════════════════════════════════
 // CAMICHINO HUB — COMPLETE CLEAN REWRITE — April 20, 2026
@@ -1005,113 +1001,116 @@ document.addEventListener('DOMContentLoaded', function() {
 // ── CONSTANTS ────────────────────────────────────────────────
 // Anthropic key removed - now lives server-side in Apps Script Properties
 const PL_PROXY = 'https://script.google.com/macros/s/AKfycbww7hGs9Ib7ZOPNX1Vsx5lpaOHJLpXqldtKqxgb3qc1dLsTgLmSYy9YyiZ5hO2PoTmKTA/exec';
+// Dashboard key for the Apps Script anthropic gate (audit F13). The proxy
+// enforces it only once the DASHBOARD_SHARED_SECRET Script Property is set
+// to this same value; until then the relay behaves exactly as before.
+const DASH_KEY = 'cam-e94031e9007cb5a1';
 const LISTING_ID = '1433459913839406287';
 var PAYOUTS = [];
 var CANCELLATIONS = [];
 
-// Hydrate BOOKINGS + PAYOUTS from Apps Script proxy
-async function hydrateLive() {
-  try {
-    var bookingsURL = PL_PROXY + '?action=bookings&days=120';
-    var payoutsURL  = PL_PROXY + '?action=payouts&days=180';
-    var cancelURL   = PL_PROXY + '?action=cancellations&days=180';
-    var reviewsURL  = PL_PROXY + '?action=reviews&days=365';
-    var airbnbURL   = PL_PROXY + '?action=airbnb_rating';
-    var results = await Promise.all([
-      fetch(bookingsURL, {redirect:'follow'}).then(function(r){return r.json();}).catch(function(){return null;}),
-      fetch(payoutsURL,  {redirect:'follow'}).then(function(r){return r.json();}).catch(function(){return null;}),
-      fetch(cancelURL,   {redirect:'follow'}).then(function(r){return r.json();}).catch(function(){return null;}),
-      fetch(reviewsURL,  {redirect:'follow'}).then(function(r){return r.json();}).catch(function(){return null;}),
-      fetch(airbnbURL,   {redirect:'follow'}).then(function(r){return r.json();}).catch(function(){return null;})
-    ]);
-    var bk = results[0];
-    var py = results[1];
-    var cn = results[2];
-    var rv = results[3];
-    var ab = results[4];
-    // Override Airbnb constants with live values if available
-    if (ab && ab.rating) {
-      AIRBNB_OFFICIAL_RATING = ab.rating;
-      if (ab.reviewCount) AIRBNB_OFFICIAL_COUNT = ab.reviewCount;
-      if (ab.categories) {
-        if (ab.categories.cleanliness)    AIRBNB_CATEGORIES.cleanliness    = ab.categories.cleanliness;
-        if (ab.categories.accuracy)       AIRBNB_CATEGORIES.accuracy       = ab.categories.accuracy;
-        if (ab.categories.checkin)        AIRBNB_CATEGORIES.checkin        = ab.categories.checkin;
-        if (ab.categories.communication)  AIRBNB_CATEGORIES.communication  = ab.categories.communication;
-        if (ab.categories.location)       AIRBNB_CATEGORIES.location       = ab.categories.location;
-        if (ab.categories.value)          AIRBNB_CATEGORIES.value          = ab.categories.value;
-      }
-    }
-    // Auto-compute hosting tenure from earliest BOOKING check-in date
-    if (Array.isArray(bk) && bk.length) {
-      var earliest = bk.reduce(function(min, b){ return (b.ci && b.ci < min) ? b.ci : min; }, '9999-12-31');
-      if (earliest && earliest !== '9999-12-31') {
-        var start = new Date(earliest);
-        var nowD = new Date();
-        var months = (nowD.getFullYear() - start.getFullYear()) * 12 + (nowD.getMonth() - start.getMonth());
-        if (months > 0) AIRBNB_HOSTING_MONTHS = months;
-      }
-    }
-    if (Array.isArray(bk) && bk.length) {
-      BOOKINGS.length = 0;
-      bk.forEach(function(b){ BOOKINGS.push(b); });
-    }
-    if (Array.isArray(py)) {
-      PAYOUTS = py;
-    }
-    if (Array.isArray(cn)) {
-      CANCELLATIONS = cn;
-    }
-    if (Array.isArray(rv)) {
-      // Filter to received reviews only; transform to dashboard REVIEWS shape
-      var receivedReviews = rv.filter(function(x){ return x.type === 'received'; });
-      var pendingReviews = rv.filter(function(x){ return x.type === 'pending'; });
-      window.PENDING_REVIEWS = pendingReviews;
-      // Dedupe received by guest base name (strip "'s group" etc.)
-      var seenGuests = {};
-      var cleanedReceived = [];
-      receivedReviews.forEach(function(r){
-        var base = r.guest.replace(/[’‘']s\s+group$/, '').replace(/'s\s+group$/, '').trim().toLowerCase();
-        if (seenGuests[base]) return;
-        seenGuests[base] = true;
-        cleanedReceived.push(r);
-      });
-      REVIEWS.length = 0;
-      cleanedReceived.forEach(function(r){
-        var nice = r.date;
-        try {
-          var dt = new Date(r.date + 'T12:00:00');
-          if (!isNaN(dt.getTime())) {
-            nice = dt.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
-          }
-        } catch(_) {}
-        REVIEWS.push({
-          guest: r.guest.replace(/[’‘']s\s+group$/, '').replace(/'s\s+group$/, '').trim(),
-          loc: '',
-          date: nice,
-          nights: 0,
-          stars: r.stars || 5,
-          body: r.snippet || '',
-          tags: []
-        });
-      });
-      try { if (typeof renderReviews === 'function') renderReviews(); } catch(e){}
-    }
-    try { matchPayouts(); } catch(e) { console.error('matchPayouts', e); }
-    if (typeof initOverview === 'function') try { initOverview(); } catch(e) { console.error(e); }
-    if (typeof updateRevenueKPIs === 'function') try { updateRevenueKPIs(); } catch(e) {}
-  } catch (e) {
-    console.error('hydrateLive failed:', e);
+// Hydrate BOOKINGS + PAYOUTS from Apps Script proxy.
+// Decoupled Dec 7, 2026 (audit F2): each feed applies as soon as IT lands.
+// No feed waits on another, and the slow Gmail-backed reviews feed is off
+// the critical path — it loads only to fill the Reviews page.
+var FIRST_STAY_DATE = '2026-01-30'; // first Camichino stay (audit F8 anchor)
+function fetchJSON(url) {
+  return fetch(url, {redirect:'follow'}).then(function(r){ return r.json(); }).catch(function(){ return null; });
+}
+function markSyncing() {
+  setText('kpi-mtd', '—');
+  setText('kpi-actrev', '—');
+  setText('kpi-actrev-sub', 'Syncing…');
+  var lbl = el('kpi-mtd-label'); if (lbl) lbl.textContent = 'Month Rev';
+}
+function applyBookings(bk) {
+  if (!Array.isArray(bk) || !bk.length) return;
+  BOOKINGS.length = 0;
+  bk.forEach(function(b){ BOOKINGS.push(b); });
+  try { matchPayouts(); } catch(e) {}
+  if (typeof initOverview === 'function') try { initOverview(); } catch(e) { console.error(e); }
+  if (typeof renderCal === 'function') try { renderCal(); } catch(e) {}
+  if (typeof calcPerf === 'function') try { calcPerf(); } catch(e) {}
+  if (typeof initCharts === 'function') try { initCharts(); } catch(e) {}
+  if (typeof renderReviews === 'function') try { renderReviews(); } catch(e) {}
+}
+function applyPayouts(py) {
+  if (!Array.isArray(py)) return;
+  PAYOUTS = py;
+  try { matchPayouts(); } catch(e) { console.error('matchPayouts', e); }
+  if (typeof updateRevenueKPIs === 'function') try { updateRevenueKPIs(); } catch(e) {}
+  if (typeof initOverview === 'function') try { initOverview(); } catch(e) {}
+  if (typeof renderCal === 'function') try { renderCal(); } catch(e) {}
+}
+function applyCancellations(cn) {
+  if (!Array.isArray(cn)) return;
+  CANCELLATIONS = cn;
+  if (typeof initOverview === 'function') try { initOverview(); } catch(e) {}
+  if (typeof calcPerf === 'function') try { calcPerf(); } catch(e) {}
+}
+function applyAirbnbRating(ab) {
+  if (!ab || !ab.rating) return;
+  AIRBNB_OFFICIAL_RATING = ab.rating;
+  if (ab.reviewCount) AIRBNB_OFFICIAL_COUNT = ab.reviewCount;
+  if (ab.categories) {
+    ['cleanliness','accuracy','checkin','communication','location','value'].forEach(function(k){
+      if (ab.categories[k]) AIRBNB_CATEGORIES[k] = ab.categories[k];
+    });
   }
+  setText('hdr-rating', AIRBNB_OFFICIAL_RATING.toFixed(2) + ' ★');
+  setText('hdr-rating-sub', AIRBNB_OFFICIAL_COUNT + ' reviews · official Airbnb');
+  if (typeof renderReviews === 'function') try { renderReviews(); } catch(e) {}
+}
+function applyReviewsFeed(rv) {
+  if (!Array.isArray(rv)) return;
+  var receivedReviews = rv.filter(function(x){ return x.type === 'received'; });
+  // No guest-level dedupe (audit F6): repeat guests keep every review.
+  REVIEWS.length = 0;
+  receivedReviews.forEach(function(r){
+    var nice = r.date;
+    try {
+      var dt = new Date(r.date + 'T12:00:00');
+      if (!isNaN(dt.getTime())) nice = dt.toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+    } catch(_) {}
+    REVIEWS.push({
+      guest: r.guest.replace(/[’‘']s\s+group$/, '').replace(/'s\s+group$/, '').trim(),
+      loc: '',
+      date: nice,
+      nights: 0,
+      stars: (r.stars == null ? 0 : r.stars),
+      body: r.snippet || '',
+      tags: []
+    });
+  });
+  if (typeof renderReviews === 'function') try { renderReviews(); } catch(e){}
+}
+function hydrateLive() {
+  markSyncing();
+  fetchJSON(PL_PROXY + '?action=bookings&days=365').then(applyBookings);
+  fetchJSON(PL_PROXY + '?action=payouts&days=365').then(applyPayouts);
+  fetchJSON(PL_PROXY + '?action=cancellations&days=180').then(applyCancellations);
+  fetchJSON(PL_PROXY + '?action=airbnb_rating').then(applyAirbnbRating);
+  // Reviews measured 22-32s: fired last and nothing waits on it.
+  fetchJSON(PL_PROXY + '?action=reviews&days=365').then(applyReviewsFeed);
 }
 
-// Match each PAYOUT to its nearest booking by check-in date.
-// Airbnb pays out ~24-48 hours after check-in.
+// Match each PAYOUT to its booking. Pass 1 uses the reservation code when
+// the payout feed carries one (audit F4); pass 2 is the legacy fallback of
+// nearest check-in within 14 days (Airbnb pays out ~24-48h after check-in).
 function matchPayouts() {
   if (!Array.isArray(PAYOUTS) || !PAYOUTS.length || !BOOKINGS.length) return;
   BOOKINGS.forEach(function(b){ b.payout = 0; });
   var pays = PAYOUTS.slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
+  var unmatched = [];
   pays.forEach(function(p){
+    if (p.code) {
+      var hit = null;
+      BOOKINGS.forEach(function(b){ if (!hit && b.code && b.code === p.code && !b.payout) hit = b; });
+      if (hit) { hit.payout = p.amount; return; }
+    }
+    unmatched.push(p);
+  });
+  unmatched.forEach(function(p){
     if (!p.date) return;
     var pTime = new Date(p.date).getTime();
     var best = null;
@@ -1129,30 +1128,35 @@ function matchPayouts() {
   });
 }
 
-// Compute revenue from PAYOUTS and update KPI displays
+// Compute revenue from PAYOUTS and update KPI displays.
+// Year prefix is built from the current year (audit Part 3: the hardcoded
+// '2026' filter would have inverted the YTD tiles on Jan 1, 2027), and the
+// page now fetches a full 365 days of payouts so YTD is really YTD (F5).
 function updateRevenueKPIs() {
   if (!Array.isArray(PAYOUTS) || !PAYOUTS.length) return;
-  var ytd = PAYOUTS.filter(function(p){ return p.date && p.date.startsWith('2026'); }).reduce(function(s,p){ return s + (p.amount||0); }, 0);
   var now = new Date();
+  var yearPrefix = String(now.getFullYear());
+  var ytdPays = PAYOUTS.filter(function(p){ return p.date && p.date.startsWith(yearPrefix); });
+  var ytd = ytdPays.reduce(function(s,p){ return s + (p.amount||0); }, 0);
   var monthPrefix = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2, '0');
   var mtd = PAYOUTS.filter(function(p){ return p.date && p.date.startsWith(monthPrefix); }).reduce(function(s,p){ return s + (p.amount||0); }, 0);
   var fmt = function(n){ return '$' + Math.round(n).toLocaleString(); };
   var monthAbbr = now.toLocaleDateString('en-US', {month:'short'});
-  ['kpi-actrev', 'kpi-actrev2', 'tax-gross', 'kpi-mtd'].forEach(function(id){
+  ['kpi-actrev', 'kpi-actrev2', 'tax-gross'].forEach(function(id){
     var elx = document.getElementById(id);
-    if (!elx) return;
-    if (id === 'kpi-mtd') {
-      elx.textContent = fmt(mtd);
-    } else {
-      elx.textContent = fmt(ytd);
-    }
+    if (elx) elx.textContent = fmt(ytd);
   });
+  var mtdEl = document.getElementById('kpi-mtd');
+  if (mtdEl) mtdEl.textContent = fmt(mtd);
   var subEl = document.getElementById('kpi-actrev-sub');
-  if (subEl) subEl.textContent = PAYOUTS.length + ' payouts confirmed YTD';
+  if (subEl) subEl.textContent = ytdPays.length + ' payouts confirmed in ' + yearPrefix;
   var mthLabel = document.getElementById('kpi-mtd-label');
   if (mthLabel) mthLabel.textContent = monthAbbr + ' Rev';
+  // Default the tax estimator's income from live YTD payouts (audit F10),
+  // unless Camille has typed her own figure into the field.
+  var ti = document.getElementById('tax-inc');
+  if (ti && !ti.dataset.edited) { ti.value = Math.round(ytd); if (typeof calcTax === 'function') try { calcTax(); } catch(e) {} }
 }
-
 
 // ── BOOKINGS ─────────────────────────────────────────────────
 // Today is April 20, 2026. Javier is IN HOUSE (Apr 18–24).
@@ -1234,11 +1238,6 @@ function initOverview() {
   setText('greeting', greet+', Camille.');
   setText('today-dt', now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}).toUpperCase());
 
-  // World Cup countdown
-  var wc = new Date(2026,6,18);
-  var days = Math.ceil((wc-now)/86400000);
-  setText('wc-days', days);
-
   // Today strips — based on actual date
   var ds = _ds(now);
   var ci = BOOKINGS.filter(function(b){ return b.ci===ds && b.status!=='cancelled'; });
@@ -1283,20 +1282,9 @@ function initOverview() {
   var badge = el('kpi-cancel-badge');
   if (badge) { badge.textContent = cr>25 ? 'Policy review needed' : (cr>10 ? 'Above 10%' : 'Acceptable'); badge.className='badge '+(cr>25?'br':(cr>10?'bw':'bg')); }
 
-  // MTD revenue — this month's actualized
-  var now2 = new Date();
-  var monthPrefix = now2.getFullYear()+'-'+String(now2.getMonth()+1).padStart(2,'0');
-  // Use PAYOUTS (real payment data from Gmail) if available, fall back to BOOKINGS payouts
-  var mthRev = 0;
-  if (Array.isArray(PAYOUTS) && PAYOUTS.length) {
-    mthRev = PAYOUTS.filter(function(p){ return p.date && p.date.startsWith(monthPrefix); }).reduce(function(s,p){ return s + (p.amount||0); }, 0);
-  } else {
-    var mthRevBookings = BOOKINGS.filter(function(b){ return (b.status==='past'||b.status==='current') && b.ci.startsWith(monthPrefix) && b.guest!=='Camille (Internal)'; });
-    mthRev = mthRevBookings.reduce(function(s,b){ return s+b.payout; },0);
-  }
-  var mthLabel = now2.toLocaleDateString('en-US',{month:'long'}).toUpperCase()+' REV';
-  setText('ov-rev-label', mthLabel);
-  setText('ov-rev', fmt$(mthRev));
+  // The month revenue tile is owned by updateRevenueKPIs (audit F2: the
+  // writer that used to sit here targeted element ids that do not exist).
+  if (typeof updateRevenueKPIs === 'function') try { updateRevenueKPIs(); } catch(e) {}
 
   renderFocus();
   renderPlan();
@@ -1470,15 +1458,16 @@ async function suggestTasks() {
   var current=BOOKINGS.filter(function(b){return b.status==='current';});
   var existingTitles=getFocus().map(function(f){return f.title;}).join('; ');
   var cachedPL=null; try{cachedPL=JSON.parse(localStorage.getItem('cam_pl')||'null');}catch(e){}
+  var crNow=(function(){var cc=BOOKINGS.filter(function(b){return b.guest!=='Camille (Internal)';}).length;var cn2=Array.isArray(CANCELLATIONS)?CANCELLATIONS.length:0;return (cc+cn2)?Math.round(cn2/(cc+cn2)*100):0;})();
   var prompt='You are the AI assistant for Camichino STR, Bayonne NJ. Today is '+now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'.'+
     ' Current guest: '+(current.length?current[0].guest+' (checkout '+current[0].co+')':'none')+'.'+
     ' Upcoming: '+(upcoming.length?upcoming.map(function(b){return b.guest+' '+b.ci;}).join(', '):'none soon')+'.'+
-    ' Occupancy 30d: '+(cachedPL?cachedPL.yourOcc30+'% vs '+cachedPL.mktOcc30+'% market':'unknown')+'. Cancellation rate: 26%.'+
+    ' Occupancy 30d: '+(cachedPL?cachedPL.yourOcc30+'% vs '+cachedPL.mktOcc30+'% market':'unknown')+'. Cancellation rate: '+crNow+'%.'+
     ' Existing tasks (skip duplicates): '+(existingTitles||'none')+'.'+
     ' Suggest exactly 3 specific actionable tasks for Camille today, under 55 chars each, tied to real data.'+
     ' Return ONLY a JSON array: [{title,sub,tag,label}]. tag: tu/tg/tf/to. label: Urgent/Growth/Finance/Task.';
   try {
-    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:400,messages:[{role:'user',content:prompt}]})});
+    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({__dash_key:DASH_KEY,model:'claude-sonnet-4-6',max_tokens:400,messages:[{role:'user',content:prompt}]})});
     var d=await res.json();
     var text=(d.content&&d.content[0]&&d.content[0].text)||'[]';
     var suggestions=JSON.parse(text.replace(/```json|```/g,'').trim());
@@ -1519,6 +1508,18 @@ function calMove(d) {
   renderCal();
 }
 
+function expectedPayout(b) {
+  // Calendar "projected" revenue (audit F12): matched payout when the payout
+  // email has landed; for a confirmed stay whose payout has not landed yet,
+  // estimate nights x the live PriceLabs base so the month is not understated.
+  if (b.payout) return b.payout;
+  if (b.status !== 'confirmed' && b.status !== 'current') return 0;
+  try {
+    var pl = JSON.parse(localStorage.getItem('cam_pl') || 'null');
+    if (pl && pl.priceBase) return Math.round(pl.priceBase * (b.nights || 0));
+  } catch(e) {}
+  return 0;
+}
 function updateCalCards() {
   var lbl=el('cal-lbl'); if(lbl) lbl.textContent=MN[calM]+' '+calY;
   var prefix=calY+'-'+String(calM+1).padStart(2,'0');
@@ -1537,9 +1538,9 @@ function updateCalCards() {
   });
   // Revenue: count all bookings that overlap the month (same as booking count)
   setText('cal-cm',thisM.length+' bookings');
-  setText('cal-cm-rev',fmt$(thisM.reduce(function(s,b){return s+b.payout;},0))+' projected');
+  setText('cal-cm-rev',fmt$(thisM.reduce(function(s,b){return s+expectedPayout(b);},0))+' projected');
   setText('cal-nm',nextM.length+' bookings');
-  setText('cal-nm-rev',fmt$(nextM.reduce(function(s,b){return s+b.payout;},0))+' projected');
+  setText('cal-nm-rev',fmt$(nextM.reduce(function(s,b){return s+expectedPayout(b);},0))+' projected');
   // Count actual nights occupied in this month (handles cross-month bookings)
   var dIM=new Date(calY,calM+1,0).getDate();
   var monthStart=new Date(calY,calM,1);
@@ -1697,6 +1698,11 @@ function calcPerf() {
     setText('perf-abw','—');
     setText('perf-abw-sub','Booking dates not yet tracked');
   }
+  // Label the figures with the actual feed window (audit F12)
+  var yrP = new Date().getFullYear();
+  var cisP = confirmed.map(function(b){ return b.ci; }).sort();
+  var rangeEl = el('perf-range');
+  if (rangeEl) rangeEl.textContent = cisP.length ? ('Jan 1 – today, ' + yrP + ' · bookings feed ' + cisP[0] + ' → ' + cisP[cisP.length-1]) : ('Jan 1 – today, ' + yrP);
 }
 
 function initCharts() {
@@ -1707,14 +1713,15 @@ function initCharts() {
 
   // Build monthly aggregates
   var revByMonth={}, nightsByMonth={}, payByMonth={};
-  BOOKINGS.filter(function(b){return b.status!=='cancelled'&&b.guest!=='Camille (Internal)';}).forEach(function(b){
+  var year=new Date().getFullYear();
+  // Current year only (audit Part 3): month buckets must never merge two years.
+  BOOKINGS.filter(function(b){return b.status!=='cancelled'&&b.guest!=='Camille (Internal)'&&_d(b.ci).getFullYear()===year;}).forEach(function(b){
     var m=_d(b.ci).getMonth();
     revByMonth[m]=(revByMonth[m]||0)+(b.payout||0);
     nightsByMonth[m]=(nightsByMonth[m]||0)+(b.nights||0);
   });
 
   // Days in each month for current year (for occupancy %)
-  var year=new Date().getFullYear();
   var daysInMonth=labels.map(function(_,i){ return new Date(year,i+1,0).getDate(); });
 
   var revData=labels.map(function(_,i){return revByMonth[i]||0;});
@@ -1762,16 +1769,16 @@ var REVIEWS = [
 
 // Live-updated from Airbnb listing via Apps Script proxy on every page load.
 // Values below are fallbacks if the scraper fails.
-var AIRBNB_OFFICIAL_RATING = 4.69;
-var AIRBNB_OFFICIAL_COUNT = 16;
-var AIRBNB_HOSTING_MONTHS = 5; // auto-computed from BOOKINGS in hydrateLive
+var AIRBNB_OFFICIAL_RATING = 4.88;
+var AIRBNB_OFFICIAL_COUNT = 43;
+var AIRBNB_HOSTING_MONTHS = 11; // recomputed from FIRST_STAY_DATE in renderReviews (audit F8)
 var AIRBNB_CATEGORIES = {
-  cleanliness: 4.8,
-  accuracy:    4.8,
+  cleanliness: 4.9,
+  accuracy:    4.9,
   checkin:     5.0,
-  communication: 4.8,
+  communication: 4.9,
   location:    4.7,
-  value:       4.7
+  value:       4.8
 };
 
 function renderReviews() {
@@ -1810,8 +1817,16 @@ function renderReviews() {
   setText('sh-need-sub', shNeed === 0 ? 'you are at or above 4.8 ★' : 'more consecutive 5-star reviews');
   setText('gf-need-sub', gfNeed === 0 ? 'you are at or above 4.9 ★' : 'more consecutive 5-star reviews');
 
-  // Hosting tenure
+  // Hosting tenure — anchored to the first stay, not the truncated feed (audit F8)
   var tenMonths = AIRBNB_HOSTING_MONTHS;
+  if (typeof FIRST_STAY_DATE !== 'undefined' && FIRST_STAY_DATE) {
+    var fsD = new Date(FIRST_STAY_DATE + 'T12:00:00');
+    var nowT = new Date();
+    tenMonths = (nowT.getFullYear() - fsD.getFullYear()) * 12 + (nowT.getMonth() - fsD.getMonth());
+    if (nowT.getDate() < fsD.getDate()) tenMonths -= 1;
+    tenMonths = Math.max(0, tenMonths);
+    AIRBNB_HOSTING_MONTHS = tenMonths;
+  }
   var monthsToSh = Math.max(0, 12 - tenMonths);
   setText('ten-months', tenMonths + ' mo');
   setText('ten-sub', monthsToSh === 0 ? 'eligible for Superhost ✓' : monthsToSh + ' mo to 1-yr eligibility');
@@ -1828,7 +1843,7 @@ function renderReviews() {
   setText('streak-sub', streak === 0 ? 'no current streak' : (streak === 1 ? 'most recent review' : 'consecutive 5-star reviews'));
 
   // Total stays YTD
-  var staysYTD = BOOKINGS.filter(function(b){ return b.status === 'past' && b.guest !== 'Camille (Internal)'; }).length;
+  var staysYTD = BOOKINGS.filter(function(b){ return b.status === 'past' && b.guest !== 'Camille (Internal)' && b.ci && b.ci.startsWith(String(new Date().getFullYear())); }).length;
   setText('stays-count', staysYTD);
   var staysTarget = 10;
   setText('stays-sub', staysYTD >= staysTarget ? 'Superhost stays requirement met ✓' : (staysTarget - staysYTD) + ' more to 10-stay/yr threshold');
@@ -1858,6 +1873,29 @@ function renderReviews() {
       rowsHtml += '</div>';
     });
     catRows.innerHTML = rowsHtml;
+  }
+
+  // Drive the two formerly static cards from live data (audit F7)
+  var ciCard = el('rv-checkin');
+  if (ciCard) ciCard.textContent = AIRBNB_CATEGORIES.checkin.toFixed(1) + '★';
+  var ciSub = el('rv-checkin-sub');
+  if (ciSub) {
+    var maxCat = Math.max(AIRBNB_CATEGORIES.cleanliness, AIRBNB_CATEGORIES.accuracy, AIRBNB_CATEGORIES.checkin, AIRBNB_CATEGORIES.communication, AIRBNB_CATEGORIES.location, AIRBNB_CATEGORIES.value);
+    ciSub.textContent = AIRBNB_CATEGORIES.checkin >= maxCat ? 'Highest category' : 'Category score from Airbnb';
+  }
+  var lowCard = el('rv-low');
+  if (lowCard && REVIEWS.length) {
+    var parsed = REVIEWS.filter(function(r){ return r.stars > 0; });
+    if (parsed.length) {
+      var low = parsed.reduce(function(a, b){ return b.stars < a.stars ? b : a; }, parsed[0]);
+      if (low.stars < 5) {
+        lowCard.textContent = low.stars + '★ — ' + low.guest.split(' ')[0];
+        setText('rv-low-sub', low.date + (low.hostResponse ? ' · Response submitted ✓' : ''));
+      } else {
+        lowCard.textContent = 'None below 5★';
+        setText('rv-low-sub', 'No low reviews in the current feed');
+      }
+    }
   }
 
   // Replace the static alert with dynamic encouragement
@@ -1942,8 +1980,15 @@ function renderBizExp(){
   var items=getBizExp();
   var total=items.reduce(function(s,e){return s+(e.amount||0);},0);
   var ded=items.reduce(function(s,e){return s+(e.amount||0)*allocPct(e.category||'',e);},0);
-  var pastPayouts=BOOKINGS.filter(function(b){return b.status==='past'&&b.guest!=='Camille (Internal)';}).reduce(function(s,b){return s+b.payout;},0);
-  var ytd=Math.max(pastPayouts,2897);
+  // Actualized revenue: real payout emails when loaded, else matched booking
+  // payouts. The old $2,897 spring floor was removed Dec 7, 2026 (audit F10).
+  var ytd;
+  if (Array.isArray(PAYOUTS) && PAYOUTS.length) {
+    var todayStr2 = _ds(new Date());
+    ytd = PAYOUTS.filter(function(p){ return p.date && p.date <= todayStr2; }).reduce(function(s,p){ return s + (p.amount||0); }, 0);
+  } else {
+    ytd = BOOKINGS.filter(function(b){return b.status==='past'&&b.guest!=='Camille (Internal)';}).reduce(function(s,b){return s+b.payout;},0);
+  }
   var noi=ytd-total;
   setText('biz-total',fmt$2(total));setText('biz-count',items.length+' entries');
   setText('biz-ded',fmt$2(ded));setText('biz-noi',fmt$(noi));
@@ -2008,50 +2053,96 @@ function addBill(){
 }
 function delBill(i){var items=getBills();items.splice(i,1);saveBills(items);renderBills();}
 
+function renderQuarterly(){
+  var tb=el('qtr-tbody'); if(!tb || tb.children.length) return;
+  var title=el('qtr-title'); var now=new Date(); var yr=now.getFullYear();
+  if(title) title.textContent='Quarterly Schedule '+yr;
+  var fy=el('fin-year'); if(fy) fy.textContent=yr;
+  var qs=[
+    {q:'Q1', due:new Date(yr,3,15), period:'Jan–Mar'},
+    {q:'Q2', due:new Date(yr,5,16), period:'Apr–May'},
+    {q:'Q3', due:new Date(yr,8,15), period:'Jun–Aug'},
+    {q:'Q4', due:new Date(yr+1,0,15), period:'Sep–Dec'}
+  ];
+  var rows='';
+  qs.forEach(function(x,i){
+    var dueStr=x.due.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+    var days=(x.due-now)/86400000;
+    var status, pill;
+    if(days<0){ status='Due date passed'; pill='pill-w'; }
+    else if(days<=45){ status='Due soon'; pill='pill-r'; }
+    else if(i===3){ status='Future'; pill='pill-b'; }
+    else { status='Upcoming'; pill='pill-w'; }
+    rows+='<tr><td>'+x.q+' '+yr+'</td><td>'+dueStr+'</td><td style="font-size:11px">'+x.period+'</td><td id="q'+(i+1)+'-est">—</td><td><span class="pill '+pill+'">'+status+'</span></td></tr>';
+  });
+  tb.innerHTML=rows;
+}
+
 function calcTax(){
-  var fed=parseFloat((el('fed-rate')||{value:22}).value)||22;
-  var nj=parseFloat((el('nj-rate')||{value:6.37}).value)||6.37;
-  var se=parseFloat((el('se-rate')||{value:0}).value)||0;
-  var inc=parseFloat((el('gross-income')||{value:2897}).value)||2897;
+  // Reads the Tax Reserve tab's real input ids (audit F10: the previous
+  // version read ids that do not exist in the page, so the estimator and
+  // the quarterly estimates never updated at all).
+  renderQuarterly();
+  var fed=parseFloat((el('tax-fed')||{value:22}).value); if(isNaN(fed)) fed=22;
+  var nj=parseFloat((el('tax-state')||{value:6.37}).value); if(isNaN(nj)) nj=6.37;
+  var se=parseFloat((el('tax-se')||{value:0}).value); if(isNaN(se)) se=0;
+  var incEl=el('tax-inc');
+  var inc=incEl?parseFloat(incEl.value):0; if(isNaN(inc)) inc=0;
   var rate=fed+nj+se; var owed=inc*(rate/100); var net=inc-owed; var qtr=owed/4;
-  setText('tax-rate-display',rate.toFixed(1)+'%');
-  setText('tax-gross-display',fmt$2(inc));setText('tax-owed-display',fmt$2(owed));setText('tax-net-display',fmt$2(net));
+  setText('tax-rate',rate.toFixed(1)+'%');
+  setText('tax-gross',fmt$2(inc));setText('tax-owed',fmt$2(owed));setText('tax-net',fmt$2(net));
   setText('q1-est',fmt$(qtr));setText('q2-est',fmt$(qtr));setText('q3-est',fmt$(qtr));setText('q4-est',fmt$(qtr));
 }
 
 
 // ── KEEPER SYNC ───────────────────────────────────────────────
-var KEEPER_DATA = [{"date":"2026-04-13","description":"Ring AI","category":"Other","amount":5.0,"msgId":"19d874a7079cb638","source":"keeper"},{"date":"2026-04-13","description":"Amazon","category":"Supplies & Amenities","amount":8.98,"msgId":"19d874a7079cb638","source":"keeper"},{"date":"2026-04-13","description":"Floor & Decor - Patio Build","category":"Maintenance & Repairs","amount":88.87,"msgId":"19d874a7079cb638","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-13","description":"Anthropic - AI Tools","category":"Professional Services","amount":1.13,"msgId":"19d874a7079cb638","source":"keeper","direct":true,"note":"CPA NOTE: AI tools exclusively used for Airbnb operations - 100% direct."},{"date":"2026-04-13","description":"Lowe's - Patio Build","category":"Maintenance & Repairs","amount":224.38,"msgId":"19d874a7079cb638","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-13","description":"Lowe's - Patio Build","category":"Maintenance & Repairs","amount":90.76,"msgId":"19d874a7079cb638","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-13","description":"Lowe's - Patio Build","category":"Maintenance & Repairs","amount":261.75,"msgId":"19d874a7079cb638","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-13","description":"Floor & Decor - Patio Build","category":"Maintenance & Repairs","amount":88.87,"msgId":"19d874a7079cb638","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-13","description":"PSE&G - Airbnb Electricity","category":"Utilities","amount":124.97,"msgId":"19d874a7079cb638","source":"keeper","direct":true,"note":"CPA NOTE: Exclusive electricity for Airbnb rental unit - 100% direct deductible."},{"date":"2026-04-13","description":"Floor & Decor - Patio Build","category":"Maintenance & Repairs","amount":1046.95,"msgId":"19d874a7079cb638","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-06","description":"Lowe's - Patio Build","category":"Maintenance & Repairs","amount":149.75,"msgId":"19d633eea6c1e9e2","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-06","description":"Walmart","category":"Supplies & Amenities","amount":55.11,"msgId":"19d633eea6c1e9e2","source":"keeper"},{"date":"2026-04-06","description":"Google Workspace","category":"Professional Services","amount":6.36,"msgId":"19d633eea6c1e9e2","source":"keeper","direct":true,"note":"CPA NOTE: Exclusively for Airbnb operations (hello@camichino.com) - 100% direct."},{"date":"2026-04-06","description":"Lowe's - Patio Build","category":"Maintenance & Repairs","amount":452.99,"msgId":"19d633eea6c1e9e2","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-06","description":"Lowe's - Patio Build","category":"Maintenance & Repairs","amount":1090.82,"msgId":"19d633eea6c1e9e2","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-06","description":"Google Workspace","category":"Professional Services","amount":13.98,"msgId":"19d633eea6c1e9e2","source":"keeper","direct":true,"note":"CPA NOTE: Exclusively for Airbnb operations (hello@camichino.com) - 100% direct."},{"date":"2026-04-06","description":"Lowe's - Patio Build","category":"Maintenance & Repairs","amount":261.75,"msgId":"19d633eea6c1e9e2","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb rental patio build - argued as 100% direct. Confirm with CPA before filing."},{"date":"2026-04-06","description":"Meta Platforms","category":"Marketing","amount":25.0,"msgId":"19d633eea6c1e9e2","source":"keeper"},{"date":"2026-04-06","description":"Amazon","category":"Supplies & Amenities","amount":55.88,"msgId":"19d633eea6c1e9e2","source":"keeper"},{"date":"2026-04-06","description":"Meta Platforms","category":"Marketing","amount":124.97,"msgId":"19d633eea6c1e9e2","source":"keeper"},{"date":"2026-03-30","description":"Creative Market - Brand Assets","category":"Professional Services","amount":29.94,"msgId":"19d3f32435d9c25b","source":"keeper","direct":true,"note":"CPA NOTE: Brand/design assets exclusively for Airbnb marketing - 100% direct."},{"date":"2026-03-30","description":"Mail/Telephone Order","category":"Supplies & Amenities","amount":99.94,"msgId":"19d3f32435d9c25b","source":"keeper"},{"date":"2026-03-30","description":"Mail/Telephone Order","category":"Supplies & Amenities","amount":89.94,"msgId":"19d3f32435d9c25b","source":"keeper"},{"date":"2026-03-30","description":"Mail/Telephone Order","category":"Supplies & Amenities","amount":24.94,"msgId":"19d3f32435d9c25b","source":"keeper"},{"date":"2026-03-30","description":"Mail/Telephone Order","category":"Supplies & Amenities","amount":203.25,"msgId":"19d3f32435d9c25b","source":"keeper"},{"date":"2026-03-30","description":"PriceLabs - Dynamic Pricing","category":"Professional Services","amount":20.99,"msgId":"19d3f32435d9c25b","source":"keeper","direct":true,"note":"CPA NOTE: Airbnb dynamic pricing tool - 100% direct."},{"date":"2026-03-30","description":"Hulu - Guest Entertainment","category":"Supplies & Amenities","amount":19.15,"msgId":"19d3f32435d9c25b","source":"keeper","direct":true,"note":"CPA NOTE: Streaming service provided exclusively for Airbnb guests - 100% direct."},{"date":"2026-03-23","description":"Spotify - Guest Entertainment","category":"Supplies & Amenities","amount":13.84,"msgId":"19d1b25c169860e9","source":"keeper","direct":true,"note":"CPA NOTE: Music streaming provided exclusively for Airbnb guests - 100% direct."},{"date":"2026-03-23","description":"Amazon","category":"Supplies & Amenities","amount":173.22,"msgId":"19d1b25c169860e9","source":"keeper"},{"date":"2026-03-23","description":"Anthropic - AI Tools","category":"Professional Services","amount":5.0,"msgId":"19d1b25c169860e9","source":"keeper","direct":true,"note":"CPA NOTE: AI tools exclusively used for Airbnb operations - 100% direct."},{"date":"2026-03-16","description":"Anthropic - AI Tools","category":"Professional Services","amount":199.94,"msgId":"19cf719b5faf1bca","source":"keeper","direct":true,"note":"CPA NOTE: AI tools exclusively used for Airbnb operations - 100% direct."},{"date":"2026-03-16","description":"Anthropic - AI Tools","category":"Professional Services","amount":20.0,"msgId":"19cf719b5faf1bca","source":"keeper","direct":true,"note":"CPA NOTE: AI tools exclusively used for Airbnb operations - 100% direct."},{"date":"2026-03-09","description":"Verizon - Airbnb Internet & TV","category":"Utilities","amount":148.42,"msgId":"19cd30ca4aa35141","source":"keeper","direct":true,"note":"CPA NOTE: Internet and YouTube TV exclusively for Airbnb rental unit - 100% direct deductible."},{"date":"2026-03-09","description":"Water Bill","category":"Utilities","amount":102.26,"msgId":"19cd30ca4aa35141","source":"keeper"},{"date":"2026-03-09","description":"Meta Platforms","category":"Marketing","amount":50.03,"msgId":"19cd30ca4aa35141","source":"keeper"},{"date":"2026-03-09","description":"PSE&G - Airbnb Electricity","category":"Utilities","amount":143.87,"msgId":"19cd30ca4aa35141","source":"keeper","direct":true,"note":"CPA NOTE: Exclusive electricity for Airbnb rental unit - 100% direct deductible."},{"date":"2026-03-09","description":"Google Workspace","category":"Professional Services","amount":9.38,"msgId":"19cd30ca4aa35141","source":"keeper","direct":true,"note":"CPA NOTE: Exclusively for Airbnb operations (hello@camichino.com) - 100% direct."},{"date":"2026-04-13","description":"Fast-Growing Trees (8x Blue Arrow Juniper)","category":"Maintenance & Repairs","amount":676.88,"msgId":"19d87c5a903cfea4","source":"keeper","direct":true,"note":"CPA NOTE: Privacy/screening shrubs exclusively for Airbnb rental patio - argued as 100% direct. Confirm with CPA before filing."}];
-// Add Fast-Growing Trees entry (Apr 13, 2026 — 8x Blue Arrow Juniper)
-var FGT_ENTRY = {date:'2026-04-13',description:'Fast-Growing Trees (8x Blue Arrow Juniper)',category:'Maintenance & Repairs',amount:676.88,msgId:'19d87c5a903cfea4',source:'keeper',direct:true,note:'CPA NOTE: Privacy/screening shrubs for Airbnb rental patio - argued as 100% direct. Confirm with CPA before filing.'};
-// Inject into KEEPER_DATA if not already there
-(function(){
-  var already=KEEPER_DATA.some(function(e){return e.msgId===FGT_ENTRY.msgId&&e.description===FGT_ENTRY.description;});
-  if(!already) KEEPER_DATA.push(FGT_ENTRY);
-})();
-
-function seedExpenses(){
-  if(localStorage.getItem(SEEDED_KEY)) return;
-  saveBizExp(KEEPER_DATA.slice());
-  localStorage.setItem(SEEDED_KEY,'1');
+// The baked KEEPER_DATA seed was retired Dec 7, 2026 (audit F9): the ledger
+// now syncs from the Keeper Expenses Google Sheet via the keeper_sheet proxy
+// action. BAKED_KEEPER_MSGIDS lists the frozen spring 2026 email ids so the
+// one-time cleanup can remove entries that came from the old seed/sync loop.
+var BAKED_KEEPER_MSGIDS = ['19d874a7079cb638','19d633eea6c1e9e2','19d3f32435d9c25b','19d1b25c169860e9','19cf719b5faf1bca','19cd30ca4aa35141','19d87c5a903cfea4'];
+function cleanupBakedKeeperSeed(){
+  try {
+    if (localStorage.getItem('cam_keeper_cleanup_v1')) return;
+    var items = getBizExp().filter(function(e){
+      return !(e && e.source === 'keeper' && BAKED_KEEPER_MSGIDS.indexOf(e.msgId) >= 0);
+    });
+    saveBizExp(items);
+    localStorage.setItem('cam_keeper_cleanup_v1', '1');
+  } catch(e) {}
 }
 
-function syncKeeper(){
+function seedExpenses(){
+  // Retired (audit F9): the ledger is no longer seeded from baked data.
+  // Entries the old seed planted are removed once by the cleanup.
+  cleanupBakedKeeperSeed();
+  if(!localStorage.getItem(SEEDED_KEY)) localStorage.setItem(SEEDED_KEY,'1');
+}
+
+async function syncKeeper(){
   var btn=el('keeper-btn');var st=el('keeper-st');
   if(btn){btn.disabled=true;btn.textContent='Syncing...';}
   try{
+    var res=await fetch(PL_PROXY+'?action=keeper_sheet',{redirect:'follow'});
+    var rows=await res.json();
+    if(!Array.isArray(rows)) throw new Error('keeper_sheet unavailable');
     var existing=getBizExp();var added=0;
-    KEEPER_DATA.forEach(function(e){
+    rows.forEach(function(e){
       var dupe=existing.some(function(x){
-        return x.source==='keeper'&&x.msgId===e.msgId&&x.description===e.description&&Math.abs((x.amount||0)-e.amount)<0.02;
+        return (x.date||'')===(e.date||'') && (x.description||'')===(e.description||'') && Math.abs((x.amount||0)-(e.amount||0))<0.02;
       });
       if(!dupe){existing.unshift(e);added++;}
     });
+    existing.sort(function(a,b){ return String(b.date||'').localeCompare(String(a.date||'')); });
     saveBizExp(existing);renderBizExp();
+    var dates=rows.map(function(e){return e.date;}).filter(Boolean).sort();
     if(btn){btn.style.background='var(--green)';btn.textContent=added+' added';btn.disabled=false;}
-    if(st)st.textContent=added+' new expenses imported';
-    setTimeout(function(){if(btn){btn.textContent='Sync from Keeper';btn.style.background='var(--ox)';}if(st)st.textContent='6 emails - Mar 9 to Apr 13, 2026';},3000);
-  }catch(err){if(btn){btn.textContent='Sync from Keeper';btn.disabled=false;}if(st)st.textContent='Sync failed';}
+    if(st)st.textContent=rows.length+' expenses · '+(dates.length?dates[0]+' to '+dates[dates.length-1]:'')+' · Keeper Sheet';
+    setTimeout(function(){if(btn){btn.textContent='Sync from Keeper';btn.style.background='var(--ox)';}},3000);
+  }catch(err){
+    if(btn){btn.textContent='Sync from Keeper';btn.disabled=false;}
+    if(st)st.textContent='Keeper Sheet sync is staged — the keeper_sheet endpoint goes live with the next Apps Script deploy. Local entries unchanged.';
+  }
 }
 
 // ── AI EXPENSE IMPORT ────────────────────────────────────────
@@ -2078,7 +2169,7 @@ function parseWithAI(content,isImage,fileType){
   } else {
     messages=[{role:'user',content:'Extract expenses from this text. Return ONLY JSON array: [{date,description,category,amount}]. Categories: Platform Fees, Cleaning & Turnover, Utilities, Insurance, Maintenance & Repairs, Furniture & Furnishings, Marketing, Professional Services, Supplies & Amenities, Mortgage Interest, Property Tax, Other. No other text.\n\n'+content.slice(0,8000)}];
   }
-  fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:messages})})
+  fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({__dash_key:DASH_KEY,model:'claude-sonnet-4-6',max_tokens:1000,messages:messages})})
   .then(function(r){return r.json();}).then(function(data){
     var text=(data.content&&data.content[0]&&data.content[0].text)||'[]';
     try{
@@ -2183,14 +2274,14 @@ function showToast(pl,briefing){
 
 async function getBriefing(pl){
   try{
-    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:200,messages:[{role:'user',content:'Camichino STR synced. 2 sentences max. Status + top action. Occ 7d: '+pl.yourOcc7+'% vs '+pl.mktOcc7+'% market. 30d: '+pl.yourOcc30+'% vs '+pl.mktOcc30+'%. Rec $'+pl.recBase+', current $'+pl.priceBase+'. Be direct.'}]})});
+    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({__dash_key:DASH_KEY,model:'claude-sonnet-4-6',max_tokens:200,messages:[{role:'user',content:'Camichino STR synced. 2 sentences max. Status + top action. Occ 7d: '+pl.yourOcc7+'% vs '+pl.mktOcc7+'% market. 30d: '+pl.yourOcc30+'% vs '+pl.mktOcc30+'%. Rec $'+pl.recBase+', current $'+pl.priceBase+'. Be direct.'}]})});
     var d=await res.json();return(d.content&&d.content[0]&&d.content[0].text)||'';
   }catch(e){return '';}
 }
 
 async function masterSync(){
-  // Refresh BOOKINGS + PAYOUTS in background
-  hydrateLive();
+  // PriceLabs only (audit F2): the data feeds hydrate independently in
+  // hydrateLive; re-running them here doubled the proxy load on every sync.
   var btn=el('sync-btn');var st=el('sync-st');
   if(btn){btn.disabled=true;btn.textContent='Syncing...';}
   try{
@@ -2270,7 +2361,7 @@ async function runAdv(presetText){
     '\n- Brand: NO discounting. Protect ADR at all times.' +
     '\n\nFormat response with sections: HEADLINE, METRICS, OPPORTUNITIES, RISKS, ACTION ITEMS (tag [URGENT]/[THIS WEEK]/[THIS MONTH]).';
   try{
-    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:context+'\n\nQuestion: '+ta.value}]})});
+    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({__dash_key:DASH_KEY,model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:context+'\n\nQuestion: '+ta.value}]})});
     var d=await res.json();
     var text=(d.content&&d.content[0]&&d.content[0].text)||'No response received.';
     if(out){out.innerHTML=renderAdvOutput(text);out.style.display='block';}
