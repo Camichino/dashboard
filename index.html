@@ -1095,8 +1095,12 @@ function hydrateLive() {
 }
 
 // Match each PAYOUT to its booking. Pass 1 uses the reservation code when
-// the payout feed carries one (audit F4); pass 2 is the legacy fallback of
-// nearest check-in within 14 days (Airbnb pays out ~24-48h after check-in).
+// the payout feed carries one (audit F4); pass 2 is the proximity fallback.
+// The fallback window is deliberately tight and one sided: Airbnb pays out
+// about 24 hours after check in and never before it, so a payout may sit
+// from 1 day before check in to 4 days after check out. The old symmetric
+// 14 day window let stray payouts (adjustments, split payouts) attach to
+// the wrong stay whenever two stays sat close together.
 function matchPayouts() {
   if (!Array.isArray(PAYOUTS) || !PAYOUTS.length || !BOOKINGS.length) return;
   BOOKINGS.forEach(function(b){ b.payout = 0; });
@@ -1114,13 +1118,16 @@ function matchPayouts() {
     if (!p.date) return;
     var pTime = new Date(p.date).getTime();
     var best = null;
-    var bestDiff = Infinity;
+    var bestScore = Infinity;
     BOOKINGS.forEach(function(b){
       if (b.payout || !b.ci) return;
       var bTime = new Date(b.ci).getTime();
-      var diff = Math.abs((pTime - bTime) / 86400000);
-      if (diff < bestDiff && diff <= 14) {
-        bestDiff = diff;
+      var signed = (pTime - bTime) / 86400000;
+      var maxLate = (b.nights || 1) + 4;
+      if (signed < -1 || signed > maxLate) return;
+      var score = Math.abs(signed - 1);
+      if (score < bestScore) {
+        bestScore = score;
         best = b;
       }
     });
