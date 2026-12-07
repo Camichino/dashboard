@@ -144,6 +144,9 @@ tr:hover td{background:var(--surface)}
 .cb.canc{background:#f5f5f5;border-left-color:#ccc;color:#aaa;text-decoration:line-through}
 .cb.cln{background:rgba(90,122,90,.12);border-left-color:var(--green);color:var(--green)}
 .cb.ac{background:rgba(74,159,212,.12);border-left-color:#4a9fd4;color:#2a6a8a}
+.cb.vrbo{background:rgba(74,111,165,.13);border-left-color:#4a6fa5;color:#2c4a6e}
+.cb.vrbo.curr{background:rgba(74,111,165,.38);border-left-color:#4a6fa5;color:#fff}
+.cb.vrbo.past{background:rgba(74,111,165,.06);border-left-color:#8aa3c2;color:#7d94b2}
 .cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px;font-size:11px;color:var(--taupe);align-items:center}
 .cld{width:9px;height:9px;border-radius:2px;flex-shrink:0}
 #panel{position:fixed;right:-410px;top:0;bottom:0;width:380px;background:#fff;box-shadow:-6px 0 40px rgba(0,0,0,.13);z-index:400;transition:right .3s cubic-bezier(.4,0,.2,1);overflow-y:auto;padding:28px 24px}
@@ -1017,6 +1020,17 @@ const DASH_KEY = 'cam-e94031e9007cb5a1';
 const LISTING_ID = '1433459913839406287';
 var PAYOUTS = [];
 var CANCELLATIONS = [];
+var VRBO_BOOKINGS = [];
+// Platform guard (Vrbo merge, Dec 7, 2026): Vrbo stays merge into the
+// shared stays, calendar, occupancy and revenue views below, but Airbnb
+// program math (Superhost path, cancellation rates, payout matching,
+// review and rating logic) must never see them. Airbnb feed entries carry
+// no platform field, so anything not tagged 'vrbo' is Airbnb.
+function isAirbnb(b) { return !b || b.platform !== 'vrbo'; }
+function mergeVrboBookingsOnly() {
+  for (var i = BOOKINGS.length - 1; i >= 0; i--) { if (BOOKINGS[i].platform === 'vrbo') BOOKINGS.splice(i, 1); }
+  VRBO_BOOKINGS.forEach(function(b){ BOOKINGS.push(b); });
+}
 
 // Hydrate BOOKINGS + PAYOUTS from Apps Script proxy.
 // Decoupled Dec 7, 2026 (audit F2): each feed applies as soon as IT lands.
@@ -1036,12 +1050,28 @@ function applyBookings(bk) {
   if (!Array.isArray(bk) || !bk.length) return;
   BOOKINGS.length = 0;
   bk.forEach(function(b){ BOOKINGS.push(b); });
+  mergeVrboBookingsOnly();
   try { matchPayouts(); } catch(e) {}
   if (typeof initOverview === 'function') try { initOverview(); } catch(e) { console.error(e); }
   if (typeof renderCal === 'function') try { renderCal(); } catch(e) {}
   if (typeof calcPerf === 'function') try { calcPerf(); } catch(e) {}
   if (typeof initCharts === 'function') try { initCharts(); } catch(e) {}
   if (typeof renderReviews === 'function') try { renderReviews(); } catch(e) {}
+  if (typeof renderSuperhostPath === 'function') try { renderSuperhostPath(); } catch(e) {}
+}
+function applyVrboBookings(vb) {
+  // Soft fail (Vrbo merge, Dec 7, 2026): until the vrbo_bookings action is
+  // deployed in the Apps Script proxy, the endpoint answers with an error
+  // object instead of an array. Any non-array response simply means zero
+  // Vrbo bookings, and the page renders exactly as it did before the
+  // merge existed. A failed fetch resolves to null and lands here too.
+  VRBO_BOOKINGS = Array.isArray(vb) ? vb.filter(function(b){ return b && b.ci && b.co && b.guest; }) : [];
+  VRBO_BOOKINGS.forEach(function(b){ b.platform = 'vrbo'; });
+  mergeVrboBookingsOnly();
+  if (typeof initOverview === 'function') try { initOverview(); } catch(e) {}
+  if (typeof renderCal === 'function') try { renderCal(); } catch(e) {}
+  if (typeof calcPerf === 'function') try { calcPerf(); } catch(e) {}
+  if (typeof initCharts === 'function') try { initCharts(); } catch(e) {}
   if (typeof renderSuperhostPath === 'function') try { renderSuperhostPath(); } catch(e) {}
 }
 function applyPayouts(py) {
@@ -1098,6 +1128,7 @@ function applyReviewsFeed(rv) {
 function hydrateLive() {
   markSyncing();
   fetchJSON(PL_PROXY + '?action=bookings&days=365').then(applyBookings);
+  fetchJSON(PL_PROXY + '?action=vrbo_bookings&days=365').then(applyVrboBookings);
   fetchJSON(PL_PROXY + '?action=payouts&days=365').then(applyPayouts);
   fetchJSON(PL_PROXY + '?action=cancellations&days=365').then(applyCancellations);
   fetchJSON(PL_PROXY + '?action=airbnb_rating').then(applyAirbnbRating);
@@ -1114,13 +1145,15 @@ function hydrateLive() {
 // the wrong stay whenever two stays sat close together.
 function matchPayouts() {
   if (!Array.isArray(PAYOUTS) || !PAYOUTS.length || !BOOKINGS.length) return;
-  BOOKINGS.forEach(function(b){ b.payout = 0; });
+  // Vrbo bookings are never touched here: their payout comes from the
+  // Vrbo confirmation email, and PAYOUTS is an Airbnb-only feed.
+  BOOKINGS.forEach(function(b){ if (isAirbnb(b)) b.payout = 0; });
   var pays = PAYOUTS.slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
   var unmatched = [];
   pays.forEach(function(p){
     if (p.code) {
       var hit = null;
-      BOOKINGS.forEach(function(b){ if (!hit && b.code && b.code === p.code && !b.payout) hit = b; });
+      BOOKINGS.forEach(function(b){ if (!hit && isAirbnb(b) && b.code && b.code === p.code && !b.payout) hit = b; });
       if (hit) { hit.payout = p.amount; return; }
     }
     unmatched.push(p);
@@ -1131,7 +1164,7 @@ function matchPayouts() {
     var best = null;
     var bestScore = Infinity;
     BOOKINGS.forEach(function(b){
-      if (b.payout || !b.ci) return;
+      if (!isAirbnb(b) || b.payout || !b.ci) return;
       var bTime = new Date(b.ci).getTime();
       var signed = (pTime - bTime) / 86400000;
       var maxLate = (b.nights || 1) + 4;
@@ -1277,20 +1310,22 @@ function initOverview() {
   if (current.length) {
     var g = current[0];
     var daysLeft = Math.ceil((_d(g.co)-now)/86400000);
-    setText('ov-next', g.guest.split(' ')[0]+' in house');
+    setText('ov-next', g.guest.split(' ')[0]+' in house'+(g.platform==='vrbo'?' · Vrbo':''));
     setText('ov-next-sub', 'Checkout in '+daysLeft+'d - '+_d(g.co).toLocaleDateString('en-US',{month:'short',day:'numeric'}));
   } else if (upcoming.length) {
     var n = upcoming[0];
     var diff = Math.round((_d(n.ci)-now)/86400000);
     setText('ov-next', n.guest.split(' ')[0]+' - '+_d(n.ci).toLocaleDateString('en-US',{month:'short',day:'numeric'}));
-    setText('ov-next-sub', fmt$(n.payout)+' - '+(diff<=0?'Today':diff===1?'Tomorrow':'In '+diff+'d'));
+    setText('ov-next-sub', (n.platform==='vrbo'?'Vrbo · ':'')+fmt$(n.payout)+' - '+(diff<=0?'Today':diff===1?'Tomorrow':'In '+diff+'d'));
   } else {
     setText('ov-next','No upcoming arrivals');
     setText('ov-next-sub','');
   }
 
-  // Cancellation KPI — uses CANCELLATIONS from Gmail feed (calendar feed doesn't include cancellations)
-  var completed = BOOKINGS.filter(function(b){ return b.guest!=='Camille (Internal)'; }).length;
+  // Cancellation KPI — uses CANCELLATIONS from Gmail feed (calendar feed doesn't include cancellations).
+  // Airbnb only: the numerator is Airbnb cancellations, so the denominator
+  // stays Airbnb bookings even though Vrbo stays merge into BOOKINGS.
+  var completed = BOOKINGS.filter(function(b){ return b.guest!=='Camille (Internal)' && isAirbnb(b); }).length;
   var cancCount = Array.isArray(CANCELLATIONS) ? CANCELLATIONS.length : 0;
   var totalBookings = completed + cancCount;
   var cr = totalBookings ? Math.round((cancCount/totalBookings)*100) : 0;
@@ -1329,7 +1364,7 @@ function renderPlan() {
     items.push({
       date: label,
       title: prefix+b.guest.split(' ')[0]+' arrives - '+b.nights+'n',
-      sub: fmt$(b.payout)+' - prepare unit'
+      sub: (b.platform==='vrbo'?'Vrbo · ':'')+fmt$(b.payout)+' - prepare unit'
     });
   });
 
@@ -1475,7 +1510,7 @@ async function suggestTasks() {
   var current=BOOKINGS.filter(function(b){return b.status==='current';});
   var existingTitles=getFocus().map(function(f){return f.title;}).join('; ');
   var cachedPL=null; try{cachedPL=JSON.parse(localStorage.getItem('cam_pl')||'null');}catch(e){}
-  var crNow=(function(){var cc=BOOKINGS.filter(function(b){return b.guest!=='Camille (Internal)';}).length;var cn2=Array.isArray(CANCELLATIONS)?CANCELLATIONS.length:0;return (cc+cn2)?Math.round(cn2/(cc+cn2)*100):0;})();
+  var crNow=(function(){var cc=BOOKINGS.filter(function(b){return b.guest!=='Camille (Internal)'&&isAirbnb(b);}).length;var cn2=Array.isArray(CANCELLATIONS)?CANCELLATIONS.length:0;return (cc+cn2)?Math.round(cn2/(cc+cn2)*100):0;})();
   var prompt='You are the AI assistant for Camichino STR, Bayonne NJ. Today is '+now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'.'+
     ' Current guest: '+(current.length?current[0].guest+' (checkout '+current[0].co+')':'none')+'.'+
     ' Upcoming: '+(upcoming.length?upcoming.map(function(b){return b.guest+' '+b.ci;}).join(', '):'none soon')+'.'+
@@ -1581,11 +1616,11 @@ function updateCalCards() {
     if(n.status==='current'){
       var dLeft=Math.ceil((_d(n.co)-now)/86400000);
       setText('cal-next','In house');
-      setText('cal-next-who',n.guest.split(' ')[0]+' - checkout in '+dLeft+'d');
+      setText('cal-next-who',n.guest.split(' ')[0]+' - checkout in '+dLeft+'d'+(n.platform==='vrbo'?' · Vrbo':''));
     } else {
       var diff=Math.round((_d(n.ci)-now)/86400000);
       setText('cal-next',diff<=0?'Today':diff===1?'Tomorrow':'In '+diff+'d');
-      setText('cal-next-who',n.guest.split(' ')[0]+' - '+_d(n.ci).toLocaleDateString('en-US',{month:'short',day:'numeric'}));
+      setText('cal-next-who',n.guest.split(' ')[0]+' - '+_d(n.ci).toLocaleDateString('en-US',{month:'short',day:'numeric'})+(n.platform==='vrbo'?' · Vrbo':''));
     }
   }
   var ts=el('cal-sync-ts'); if(ts) ts.textContent='Last updated: '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
@@ -1613,9 +1648,9 @@ function renderMonth() {
     var isToday=dt.getTime()===today.getTime();
     var cells='<span class="cdn">'+d+'</span>';
     booksOn(dt).forEach(function(b){
-      var cls='cb '+(b.status==='current'?'curr':b.status==='past'?'past':'conf');
+      var cls='cb '+(b.status==='current'?'curr':b.status==='past'?'past':'conf')+(b.platform==='vrbo'?' vrbo':'');
       var dsStr=_ds(dt); var isFirst=dsStr===b.ci;
-      var label=isFirst?b.guest.split(' ')[0]:'...';
+      var label=isFirst?b.guest.split(' ')[0]+(b.platform==='vrbo'?' ·V':''):'...';
       cells+='<div class="'+cls+'" onclick="openPanel(\''+b.code+'\')">'+label+'</div>';
     });
     BOOKINGS.filter(function(b){return b.ci===_ds(dt)&&b.status!=='past'&&b.status!=='cancelled';}).forEach(function(){
@@ -1642,7 +1677,7 @@ function renderAgenda() {
     var statusLabel=b.status==='current'?'IN HOUSE':b.status.toUpperCase();
     html+='<div class="ag-item">';
     html+='<div class="ag-date"><div class="ag-d">'+ciDate.getDate()+'</div><div class="ag-m">'+MN[ciDate.getMonth()].slice(0,3).toUpperCase()+'</div></div>';
-    html+='<div style="flex:1"><div class="ag-title">'+b.guest+'<span style="margin-left:8px;font-size:9px;background:var(--ox);color:var(--cream);padding:2px 6px;border-radius:3px;vertical-align:middle">'+statusLabel+'</span></div>';
+    html+='<div style="flex:1"><div class="ag-title">'+b.guest+'<span style="margin-left:8px;font-size:9px;background:var(--ox);color:var(--cream);padding:2px 6px;border-radius:3px;vertical-align:middle">'+statusLabel+'</span>'+(b.platform==='vrbo'?'<span style="margin-left:6px;font-size:9px;background:#4a6fa5;color:#fff;padding:2px 6px;border-radius:3px;vertical-align:middle">VRBO</span>':'')+'</div>';
     html+='<div class="ag-sub">'+_d(b.ci).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' - '+_d(b.co).toLocaleDateString('en-US',{month:'short',day:'numeric'})+' - '+b.nights+' nights - '+fmt$(b.payout)+'</div></div></div>';
   });
   container.innerHTML=html;
@@ -1657,7 +1692,9 @@ function openPanel(code) {
   var html='<h3 style="font-family:Bodoni Moda,serif;font-size:22px;font-weight:300;color:var(--brown);margin-bottom:16px">'+b.guest+'</h3>';
   html+='<div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--charcoal)">';
   var rows=[['Status',statusLabel],['Check-in',_d(b.ci).toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'})],['Checkout',_d(b.co).toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'})],['Nights',b.nights],['Payout',fmt$2(b.payout)],['Guests',b.guests||'-'],['Confirmation',b.code]];
+  if(b.platform==='vrbo') rows.splice(1,0,['Platform','Vrbo']);
   if(b.cancelledBy) rows.push(['Cancelled by',b.cancelledBy]);
+  if(b.payoutEstimated) rows.push(['Payout basis','Estimated — from the Vrbo confirmation email']);
   rows.forEach(function(row){
     html+='<div><span style="color:var(--taupe);font-size:10px;text-transform:uppercase;letter-spacing:.1em">'+row[0]+'</span><br>'+row[1]+'</div>';
   });
@@ -1685,7 +1722,9 @@ function calcPerf() {
   // Calendar feed never has 'cancelled' status (Airbnb removes them) — pull from CANCELLATIONS (Gmail feed)
   var cancCount = Array.isArray(CANCELLATIONS) ? CANCELLATIONS.length : 0;
   var nights=confirmed.reduce(function(s,b){return s+b.nights;},0);
-  var total=confirmed.length+cancCount;
+  // Cancellation rate stays Airbnb only (Vrbo merge): CANCELLATIONS is an
+  // Airbnb feed, so its denominator is the Airbnb subset of confirmed.
+  var total=confirmed.filter(isAirbnb).length+cancCount;
   var cancelRate=total?Math.round((cancCount/total)*100):0;
   setText('perf-bk',confirmed.length);
   setText('perf-bk-sub',cancCount+' cancellations');
@@ -1820,7 +1859,10 @@ function renderSuperhostPath() {
   if (!BOOKINGS.length && !CANCELLATIONS.length) return;
   var winStart = new Date(Date.now() - 365 * 86400000);
   var inWin = function(ds) { return ds && _d(ds) >= winStart; };
-  var feedRes = BOOKINGS.filter(function(b){ return b.guest !== 'Camille (Internal)' && inWin(b.ci); }).length
+  // Airbnb only (Vrbo merge): the Superhost denominator counts Airbnb
+  // reservations exclusively, so Vrbo stays in BOOKINGS are filtered out
+  // of both the reservation total and the completed stays count.
+  var feedRes = BOOKINGS.filter(function(b){ return b.guest !== 'Camille (Internal)' && isAirbnb(b) && inWin(b.ci); }).length
     + CANCELLATIONS.filter(function(c){ return inWin(c.date); }).length;
   var hostCancels = SH_HOST_CANCELS.filter(function(h){ return inWin(h.date); });
   var H = hostCancels.length;
@@ -1837,7 +1879,7 @@ function renderSuperhostPath() {
   setText('sh-rate-note', H === 0 ? '· no host cancellations in the window' : (rate < 1 ? '· under the 1% line ✓' : '· needs under 1.00%'));
   setText('sh-cancels', 'Host cancellations (12 mo): ' + H + (H ? ' · ' + hostCancels.map(function(h){ return h.guest + ' · ' + h.date; }).join('; ') : ''));
   setText('sh-rating', (typeof AIRBNB_OFFICIAL_RATING === 'number' && AIRBNB_OFFICIAL_RATING) ? AIRBNB_OFFICIAL_RATING.toFixed(2) + ' ★' + (AIRBNB_OFFICIAL_RATING >= 4.8 ? ' ✓' : '') : '—');
-  var stays = BOOKINGS.filter(function(b){ return b.status === 'past' && inWin(b.ci); }).length;
+  var stays = BOOKINGS.filter(function(b){ return b.status === 'past' && isAirbnb(b) && inWin(b.ci); }).length;
   setText('sh-stays', String(stays) + (stays >= 10 ? ' ✓' : ''));
 }
 
@@ -1901,8 +1943,9 @@ function renderReviews() {
   setText('streak-count', streak);
   setText('streak-sub', streak === 0 ? 'no current streak' : (streak === 1 ? 'most recent review' : 'consecutive 5-star reviews'));
 
-  // Total stays YTD
-  var staysYTD = BOOKINGS.filter(function(b){ return b.status === 'past' && b.guest !== 'Camille (Internal)' && b.ci && b.ci.startsWith(String(new Date().getFullYear())); }).length;
+  // Total stays YTD — Airbnb only (Vrbo merge): this card carries the
+  // Superhost stays threshold, which counts Airbnb stays exclusively.
+  var staysYTD = BOOKINGS.filter(function(b){ return b.status === 'past' && isAirbnb(b) && b.guest !== 'Camille (Internal)' && b.ci && b.ci.startsWith(String(new Date().getFullYear())); }).length;
   setText('stays-count', staysYTD);
   var staysTarget = 10;
   setText('stays-sub', staysYTD >= staysTarget ? 'Superhost stays requirement met ✓' : (staysTarget - staysYTD) + ' more to 10-stay/yr threshold');
@@ -2394,7 +2437,10 @@ async function runAdv(presetText){
   var ytd = ytdPayouts || BOOKINGS.filter(function(b){return b.status==='past'&&b.guest!=='Camille (Internal)';}).reduce(function(s,b){return s+(b.payout||0);},0);
   var expenses = getBizExp().reduce(function(s,e){return s+(e.amount||0);},0);
   var current = BOOKINGS.filter(function(b){return b.status==='current';});
-  var confirmedCount = BOOKINGS.filter(function(b){return b.status!=='cancelled'&&b.guest!=='Camille (Internal)';}).length;
+  // Cancellation rate context stays Airbnb only (Vrbo merge), matching
+  // the Superhost and KPI treatment: Airbnb cancellations over Airbnb
+  // reservations.
+  var confirmedCount = BOOKINGS.filter(function(b){return b.status!=='cancelled'&&b.guest!=='Camille (Internal)'&&isAirbnb(b);}).length;
   var cancCount = Array.isArray(CANCELLATIONS) ? CANCELLATIONS.length : 0;
   var cancelRate = (confirmedCount + cancCount) ? Math.round((cancCount / (confirmedCount + cancCount)) * 100) : 0;
   var upcoming = BOOKINGS.filter(function(b){return b.status==='confirmed';}).slice(0, 5);
