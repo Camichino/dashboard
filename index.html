@@ -142,7 +142,6 @@ tr:hover td{background:var(--surface)}
 .cb.curr{background:rgba(73,10,10,.2);border-left-color:var(--ox);color:var(--cream)}
 .cb.past{background:var(--surface);border-left-color:var(--taupe);color:var(--taupe)}
 .cb.canc{background:#f5f5f5;border-left-color:#ccc;color:#aaa;text-decoration:line-through}
-.cb.wc{background:rgba(200,169,110,.18);border-left-color:var(--gold);color:var(--warn)}
 .cb.cln{background:rgba(90,122,90,.12);border-left-color:var(--green);color:var(--green)}
 .cb.ac{background:rgba(74,159,212,.12);border-left-color:#4a9fd4;color:#2a6a8a}
 .cal-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px;font-size:11px;color:var(--taupe);align-items:center}
@@ -441,7 +440,6 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="cal-legend">
       <div style="display:flex;align-items:center;gap:5px"><div class="cld" style="background:rgba(73,10,10,.08);border-left:3px solid var(--ox)"></div>Confirmed</div>
       <div style="display:flex;align-items:center;gap:5px"><div class="cld" style="background:rgba(73,10,10,.2);border-left:3px solid var(--ox)"></div>In House</div>
-      <div style="display:flex;align-items:center;gap:5px"><div class="cld" style="background:rgba(200,169,110,.18);border-left:3px solid var(--gold)"></div>World Cup</div>
       <div style="display:flex;align-items:center;gap:5px"><div class="cld" style="background:rgba(74,159,212,.12);border-left:3px solid #4a9fd4"></div>🌬 AC On</div>
       <div style="display:flex;align-items:center;gap:5px"><div class="cld" style="background:rgba(90,122,90,.12);border-left:3px solid var(--green)"></div>🧹 Cleaning</div>
     </div>
@@ -742,15 +740,20 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="card" style="padding:20px 22px;border-left:3px solid var(--gold)">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px">
         <div style="font-family:'Bodoni Moda',serif;font-size:18px;color:var(--brown)">Superhost</div>
-        <div style="font-size:11px;color:var(--taupe)">target 4.8 ★</div>
+        <div style="font-size:11px;color:var(--taupe)">assessment target Apr 1, 2027</div>
       </div>
-      <div style="font-family:'Bodoni Moda',serif;font-size:36px;color:var(--brown);line-height:1" id="sh-need">—</div>
-      <div style="font-size:12px;color:var(--taupe);margin-top:4px" id="sh-need-sub">more consecutive 5-star reviews</div>
-      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--taupe);line-height:1.5">
-        <strong style="color:var(--charcoal)">Other requirements:</strong><br>
-        · 10+ stays or 100+ nights / yr<br>
-        · &lt;1% host cancellation rate<br>
-        · 90%+ response rate &lt;24h
+      <div style="font-family:'Bodoni Moda',serif;font-size:36px;color:var(--brown);line-height:1" id="sh-remain">—</div>
+      <div style="font-size:12px;color:var(--taupe);margin-top:4px">more reservations needed, with no new host cancellation</div>
+      <div style="margin-top:14px">
+        <div class="pbar"><div class="pfill gold" id="sh-path-bar" style="width:0%"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--taupe);margin-top:4px"><span id="sh-path-count">Syncing…</span><span>goal: cancellation rate under 1%</span></div>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--taupe);line-height:1.7">
+        <div>Host cancellation rate: <strong style="color:var(--charcoal)" id="sh-rate">—</strong> <span id="sh-rate-note"></span></div>
+        <div id="sh-cancels">Host cancellations (12 mo): —</div>
+        <div>Rating: <strong style="color:var(--charcoal)" id="sh-rating">—</strong> (4.8 needed)</div>
+        <div>Completed stays (12 mo): <strong style="color:var(--charcoal)" id="sh-stays">—</strong> (10 needed)</div>
+        <div>Response rate: 90%+ needed · reported by Airbnb, not in the data feeds</div>
       </div>
     </div>
     <div class="card" style="padding:20px 22px;border-left:3px solid var(--ox)">
@@ -893,7 +896,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <tr style="border-top:1px solid #2a2522"><td>Mar–Apr</td><td>$145–175</td><td>$185–220</td><td>45–65%</td><td>Spring travel · NYC events</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>May–Jun</td><td>$160–195</td><td>$210–240</td><td>50–70%</td><td>Graduation season · Raise floor to $210</td></tr>
             
-            <tr style="border-top:1px solid #2a2522"><td>Jul (ex-WC)</td><td>$175–210</td><td>$220–280</td><td>55–70%</td><td>Summer peak · Post-FIFA at $450</td></tr>
+            <tr style="border-top:1px solid #2a2522"><td>Jul</td><td>$175–210</td><td>$220–280</td><td>55–70%</td><td>Summer peak</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>Aug–Sep</td><td>$165–200</td><td>$210–250</td><td>50–65%</td><td>Late summer · Labor Day premium</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>Oct–Nov</td><td>$145–175</td><td>$185–220</td><td>40–55%</td><td>Fall travel · NYC marathon week</td></tr>
             <tr style="border-top:1px solid #2a2522"><td>Dec</td><td>$155–185</td><td>$200–240</td><td>45–60%</td><td>Holiday travel · NYE premium</td></tr>
@@ -954,7 +957,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="card" style="margin-bottom:20px">
     <div style="font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);margin-bottom:4px">Wishlist Lever</div>
     <div style="font-family:'Bodoni Moda',serif;font-size:20px;font-weight:300;color:var(--brown);margin-bottom:6px">Wishlist Promo Trigger</div>
-    <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:300;color:var(--charcoal);line-height:1.6;margin-bottom:16px">A price drop notifies everyone who wishlisted you. Use it only to fill soft dates sitting unbooked, never on peak weekends or World Cup dates. Check any date before you run a promotion.</div>
+    <div style="font-family:'DM Sans',sans-serif;font-size:12px;font-weight:300;color:var(--charcoal);line-height:1.6;margin-bottom:16px">A price drop notifies everyone who wishlisted you. Use it only to fill soft dates sitting unbooked, never on peak weekends. Check any date before you run a promotion.</div>
     <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:6px;align-items:end">
       <div><div style="font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:5px">Start</div><input id="wl-date" type="date" style="width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--charcoal);background:var(--surface);outline:none"></div>
       <div><div style="font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin-bottom:5px">End (optional)</div><input id="wl-date2" type="date" style="width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--charcoal);background:var(--surface);outline:none"></div>
@@ -978,7 +981,6 @@ document.addEventListener('DOMContentLoaded', function() {
     <div style="margin-top:12px;line-height:1.9">
       <div><span style="color:var(--ox)">&#9670;</span> &nbsp;Rich highlights: the forest mural Office, free driveway parking, boutique positioning</div>
       <div><span style="color:var(--ox)">&#9670;</span> &nbsp;Strong review themes: keep the Guest Favorite push alive so the AI has praise to quote</div>
-      <div><span style="color:var(--ox)">&#9670;</span> &nbsp;Sharp differentiators: the complimentary World Cup transfer to Secaucus Junction</div>
     </div></div>
   </div>
 
@@ -1004,6 +1006,13 @@ const PL_PROXY = 'https://script.google.com/macros/s/AKfycbww7hGs9Ib7ZOPNX1Vsx5l
 // Dashboard key for the Apps Script anthropic gate (audit F13). The proxy
 // enforces it only once the DASHBOARD_SHARED_SECRET Script Property is set
 // to this same value; until then the relay behaves exactly as before.
+// Dashboard shared key for the anthropic relay gate (audit F13). It MUST
+// travel in the query string, never in the POST body: the relay forwards
+// the body to Anthropic verbatim, and Anthropic rejects unknown body
+// fields ("__dash_key: Extra inputs are not permitted"), which is what
+// broke the AI Advisor in the first fix pass. The staged Apps Script v11
+// reads the key from the query parameter and enforces it only once the
+// DASHBOARD_SHARED_SECRET Script Property is set.
 const DASH_KEY = 'cam-e94031e9007cb5a1';
 const LISTING_ID = '1433459913839406287';
 var PAYOUTS = [];
@@ -1033,6 +1042,7 @@ function applyBookings(bk) {
   if (typeof calcPerf === 'function') try { calcPerf(); } catch(e) {}
   if (typeof initCharts === 'function') try { initCharts(); } catch(e) {}
   if (typeof renderReviews === 'function') try { renderReviews(); } catch(e) {}
+  if (typeof renderSuperhostPath === 'function') try { renderSuperhostPath(); } catch(e) {}
 }
 function applyPayouts(py) {
   if (!Array.isArray(py)) return;
@@ -1045,6 +1055,7 @@ function applyPayouts(py) {
 function applyCancellations(cn) {
   if (!Array.isArray(cn)) return;
   CANCELLATIONS = cn;
+  if (typeof renderSuperhostPath === 'function') try { renderSuperhostPath(); } catch(e) {}
   if (typeof initOverview === 'function') try { initOverview(); } catch(e) {}
   if (typeof calcPerf === 'function') try { calcPerf(); } catch(e) {}
 }
@@ -1088,7 +1099,7 @@ function hydrateLive() {
   markSyncing();
   fetchJSON(PL_PROXY + '?action=bookings&days=365').then(applyBookings);
   fetchJSON(PL_PROXY + '?action=payouts&days=365').then(applyPayouts);
-  fetchJSON(PL_PROXY + '?action=cancellations&days=180').then(applyCancellations);
+  fetchJSON(PL_PROXY + '?action=cancellations&days=365').then(applyCancellations);
   fetchJSON(PL_PROXY + '?action=airbnb_rating').then(applyAirbnbRating);
   // Reviews measured 22-32s: fired last and nothing waits on it.
   fetchJSON(PL_PROXY + '?action=reviews&days=365').then(applyReviewsFeed);
@@ -1188,7 +1199,6 @@ var BOOKINGS = [
   {guest:'Chengyue Qian',       code:'HM9PRP',  ci:'2026-05-10',co:'2026-05-13',nights:3, payout:689.67,  status:'confirmed', guests:2},
   {guest:'Ryann Lollar',        code:'HM95EM',  ci:'2026-05-16',co:'2026-05-18',nights:2, payout:430.68,  status:'confirmed', guests:3},
   {guest:'Moo Mcallister',      code:'HMWZ9H',  ci:'2026-06-05',co:'2026-06-07',nights:2, payout:401,     status:'confirmed', guests:2},
-  {guest:'World Cup',           code:'WC',      ci:'2026-07-18',co:'2026-07-23',nights:5, payout:7500,    status:'wc',        guests:4},
 ];
 
 // ── HELPERS ──────────────────────────────────────────────────
@@ -1309,17 +1319,17 @@ function renderPlan() {
 
   // Next 3 upcoming confirmed/wc bookings
   var upcoming = BOOKINGS.filter(function(b){
-    return b.ci > ds && (b.status==='confirmed'||b.status==='wc');
+    return b.ci > ds && b.status==='confirmed';
   }).sort(function(a,b){ return a.ci.localeCompare(b.ci); }).slice(0,3);
 
   upcoming.forEach(function(b){
     var d = _d(b.ci);
     var label = d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
-    var prefix = b.status==='wc' ? 'World Cup - ' : '';
+    var prefix = '';
     items.push({
       date: label,
       title: prefix+b.guest.split(' ')[0]+' arrives - '+b.nights+'n',
-      sub: fmt$(b.payout)+(b.status==='wc'?' locked at $1,500/night':' - prepare unit')
+      sub: fmt$(b.payout)+' - prepare unit'
     });
   });
 
@@ -1461,7 +1471,7 @@ async function suggestTasks() {
   var btn=el('suggest-btn');
   if(btn){btn.disabled=true;btn.textContent='Thinking...';}
   var now=new Date(); var ds=_ds(now);
-  var upcoming=BOOKINGS.filter(function(b){return b.ci>ds&&(b.status==='confirmed'||b.status==='wc');}).sort(function(a,b){return a.ci.localeCompare(b.ci);}).slice(0,3);
+  var upcoming=BOOKINGS.filter(function(b){return b.ci>ds&&b.status==='confirmed';}).sort(function(a,b){return a.ci.localeCompare(b.ci);}).slice(0,3);
   var current=BOOKINGS.filter(function(b){return b.status==='current';});
   var existingTitles=getFocus().map(function(f){return f.title;}).join('; ');
   var cachedPL=null; try{cachedPL=JSON.parse(localStorage.getItem('cam_pl')||'null');}catch(e){}
@@ -1474,7 +1484,7 @@ async function suggestTasks() {
     ' Suggest exactly 3 specific actionable tasks for Camille today, under 55 chars each, tied to real data.'+
     ' Return ONLY a JSON array: [{title,sub,tag,label}]. tag: tu/tg/tf/to. label: Urgent/Growth/Finance/Task.';
   try {
-    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({__dash_key:DASH_KEY,model:'claude-sonnet-4-6',max_tokens:400,messages:[{role:'user',content:prompt}]})});
+    var res=await fetch(PL_PROXY+'?action=anthropic&k='+DASH_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:400,messages:[{role:'user',content:prompt}]})});
     var d=await res.json();
     var text=(d.content&&d.content[0]&&d.content[0].text)||'[]';
     var suggestions=JSON.parse(text.replace(/```json|```/g,'').trim());
@@ -1536,11 +1546,11 @@ function updateCalCards() {
   var mStart=new Date(calY,calM,1); var mEnd=new Date(calY,calM+1,0);
   var nmStart=new Date(nextMY,nextMM,1); var nmEnd=new Date(nextMY,nextMM+1,0);
   var thisM=BOOKINGS.filter(function(b){
-    if(b.status==='cancelled'||b.status==='wc') return false;
+    if(b.status==='cancelled') return false;
     return _d(b.ci)<=mEnd && _d(b.co)>mStart;
   });
   var nextM=BOOKINGS.filter(function(b){
-    if(b.status==='cancelled'||b.status==='wc') return false;
+    if(b.status==='cancelled') return false;
     return _d(b.ci)<=nmEnd && _d(b.co)>nmStart;
   });
   // Revenue: count all bookings that overlap the month (same as booking count)
@@ -1553,7 +1563,7 @@ function updateCalCards() {
   var monthStart=new Date(calY,calM,1);
   var monthEnd=new Date(calY,calM+1,0);
   var nights=0;
-  BOOKINGS.filter(function(b){return b.status!=='cancelled'&&b.guest!=='Camille (Internal)'&&b.status!=='wc';}).forEach(function(b){
+  BOOKINGS.filter(function(b){return b.status!=='cancelled'&&b.guest!=='Camille (Internal)';}).forEach(function(b){
     var ci=_d(b.ci); var co=_d(b.co);
     // Find overlap between booking and this calendar month
     var overlapStart=ci>monthStart?ci:monthStart;
@@ -1565,7 +1575,7 @@ function updateCalCards() {
   setText('cal-nights',nights+' of '+dIM+'d');
   setText('cal-occ',Math.round((nights/dIM)*100)+'% occupancy');
   var now=new Date(); var ds=_ds(now);
-  var nextUp=BOOKINGS.filter(function(b){return b.co>ds&&b.status!=='cancelled'&&b.status!=='wc'&&b.status!=='past';}).sort(function(a,b){return a.ci.localeCompare(b.ci);});
+  var nextUp=BOOKINGS.filter(function(b){return b.co>ds&&b.status!=='cancelled'&&b.status!=='past';}).sort(function(a,b){return a.ci.localeCompare(b.ci);});
   if(nextUp.length){
     var n=nextUp[0];
     if(n.status==='current'){
@@ -1603,7 +1613,7 @@ function renderMonth() {
     var isToday=dt.getTime()===today.getTime();
     var cells='<span class="cdn">'+d+'</span>';
     booksOn(dt).forEach(function(b){
-      var cls='cb '+(b.status==='wc'?'wc':b.status==='current'?'curr':b.status==='past'?'past':'conf');
+      var cls='cb '+(b.status==='current'?'curr':b.status==='past'?'past':'conf');
       var dsStr=_ds(dt); var isFirst=dsStr===b.ci;
       var label=isFirst?b.guest.split(' ')[0]:'...';
       cells+='<div class="'+cls+'" onclick="openPanel(\''+b.code+'\')">'+label+'</div>';
@@ -1629,7 +1639,7 @@ function renderAgenda() {
   var html='';
   future.forEach(function(b){
     var ciDate=_d(b.ci);
-    var statusLabel=b.status==='current'?'IN HOUSE':b.status==='wc'?'WORLD CUP':b.status.toUpperCase();
+    var statusLabel=b.status==='current'?'IN HOUSE':b.status.toUpperCase();
     html+='<div class="ag-item">';
     html+='<div class="ag-date"><div class="ag-d">'+ciDate.getDate()+'</div><div class="ag-m">'+MN[ciDate.getMonth()].slice(0,3).toUpperCase()+'</div></div>';
     html+='<div style="flex:1"><div class="ag-title">'+b.guest+'<span style="margin-left:8px;font-size:9px;background:var(--ox);color:var(--cream);padding:2px 6px;border-radius:3px;vertical-align:middle">'+statusLabel+'</span></div>';
@@ -1643,7 +1653,7 @@ function openPanel(code) {
   if(!b) return;
   var p=el('panel'); var pc=el('panel-content');
   if(!p||!pc) return;
-  var statusLabel=b.status==='current'?'In House':b.status==='wc'?'World Cup':b.status.charAt(0).toUpperCase()+b.status.slice(1);
+  var statusLabel=b.status==='current'?'In House':b.status.charAt(0).toUpperCase()+b.status.slice(1);
   var html='<h3 style="font-family:Bodoni Moda,serif;font-size:22px;font-weight:300;color:var(--brown);margin-bottom:16px">'+b.guest+'</h3>';
   html+='<div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--charcoal)">';
   var rows=[['Status',statusLabel],['Check-in',_d(b.ci).toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'})],['Checkout',_d(b.co).toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric'})],['Nights',b.nights],['Payout',fmt$2(b.payout)],['Guests',b.guests||'-'],['Confirmation',b.code]];
@@ -1788,6 +1798,49 @@ var AIRBNB_CATEGORIES = {
   value:       4.8
 };
 
+// ── SUPERHOST PATH ────────────────────────────────────────────────
+// Airbnb's cancellation rate = host initiated cancellations / total
+// reservations over the trailing 12 months, and it must be under 1%.
+// Rating (4.88) and stays (46) already clear their bars; this rate is
+// the blocker, so the Superhost card tracks the path on it.
+// The Gmail cancellations feed does not flag who cancelled, and it does
+// not contain the one host cancellation on record, so that cancellation
+// is carried explicitly below; it ages out of the window on its date.
+var SH_HOST_CANCELS = [ { guest: 'Nency', date: '2026-09-12' } ];
+// Reconciliation baseline, calibrated Dec 7, 2026: Airbnb's published
+// rate of 1.32% with 1 host cancellation implies 76 total reservations.
+// The feeds capture 61 (50 bookings + 10 cancellations + the Nency
+// reservation itself, which reaches neither feed). The other 15
+// predate the calendar feed: its first event is Mar 10, 2026, while
+// hosting began Jan 30, 2026. They are carried as one block dated
+// mid February 2026, so they age out of the trailing window in
+// February 2027; recalibrate the count then.
+var SH_PRE_FEED = { count: 15, asOf: '2026-02-18' };
+function renderSuperhostPath() {
+  if (!BOOKINGS.length && !CANCELLATIONS.length) return;
+  var winStart = new Date(Date.now() - 365 * 86400000);
+  var inWin = function(ds) { return ds && _d(ds) >= winStart; };
+  var feedRes = BOOKINGS.filter(function(b){ return b.guest !== 'Camille (Internal)' && inWin(b.ci); }).length
+    + CANCELLATIONS.filter(function(c){ return inWin(c.date); }).length;
+  var hostCancels = SH_HOST_CANCELS.filter(function(h){ return inWin(h.date); });
+  var H = hostCancels.length;
+  var T = feedRes + H; // a host-cancelled reservation counts in the total but reaches neither feed
+  if (inWin(SH_PRE_FEED.asOf)) T += SH_PRE_FEED.count;
+  var needed = H > 0 ? (100 * H + 1) : 0;
+  var remaining = H > 0 ? Math.max(0, needed - T) : 0;
+  var rate = T ? (100 * H / T) : 0;
+  setText('sh-remain', H === 0 ? '✓' : String(remaining));
+  var bar = el('sh-path-bar');
+  if (bar) bar.style.width = (needed ? Math.min(100, Math.round(100 * T / needed)) : 100) + '%';
+  setText('sh-path-count', needed ? (T + ' of ' + needed + ' reservations counted') : 'no host cancellations in the window');
+  setText('sh-rate', rate.toFixed(2) + '%');
+  setText('sh-rate-note', H === 0 ? '· no host cancellations in the window' : (rate < 1 ? '· under the 1% line ✓' : '· needs under 1.00%'));
+  setText('sh-cancels', 'Host cancellations (12 mo): ' + H + (H ? ' · ' + hostCancels.map(function(h){ return h.guest + ' · ' + h.date; }).join('; ') : ''));
+  setText('sh-rating', (typeof AIRBNB_OFFICIAL_RATING === 'number' && AIRBNB_OFFICIAL_RATING) ? AIRBNB_OFFICIAL_RATING.toFixed(2) + ' ★' + (AIRBNB_OFFICIAL_RATING >= 4.8 ? ' ✓' : '') : '—');
+  var stays = BOOKINGS.filter(function(b){ return b.status === 'past' && inWin(b.ci); }).length;
+  setText('sh-stays', String(stays) + (stays >= 10 ? ' ✓' : ''));
+}
+
 function renderReviews() {
   var feed=el('reviews-feed'); if(!feed) return;
   // Use official Airbnb stats (Gmail-derived was overcounting 5-stars)
@@ -1819,9 +1872,8 @@ function renderReviews() {
   }
   var shNeed = needed(4.8);
   var gfNeed = needed(4.9);
-  setText('sh-need', shNeed === 0 ? '✓ Achieved' : shNeed);
   setText('gf-need', gfNeed === 0 ? '✓ Achieved' : gfNeed);
-  setText('sh-need-sub', shNeed === 0 ? 'you are at or above 4.8 ★' : 'more consecutive 5-star reviews');
+  if (typeof renderSuperhostPath === 'function') try { renderSuperhostPath(); } catch(e) {}
   setText('gf-need-sub', gfNeed === 0 ? 'you are at or above 4.9 ★' : 'more consecutive 5-star reviews');
 
   // Hosting tenure — anchored to the first stay, not the truncated feed (audit F8)
@@ -2176,7 +2228,7 @@ function parseWithAI(content,isImage,fileType){
   } else {
     messages=[{role:'user',content:'Extract expenses from this text. Return ONLY JSON array: [{date,description,category,amount}]. Categories: Platform Fees, Cleaning & Turnover, Utilities, Insurance, Maintenance & Repairs, Furniture & Furnishings, Marketing, Professional Services, Supplies & Amenities, Mortgage Interest, Property Tax, Other. No other text.\n\n'+content.slice(0,8000)}];
   }
-  fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({__dash_key:DASH_KEY,model:'claude-sonnet-4-6',max_tokens:1000,messages:messages})})
+  fetch(PL_PROXY+'?action=anthropic&k='+DASH_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:messages})})
   .then(function(r){return r.json();}).then(function(data){
     var text=(data.content&&data.content[0]&&data.content[0].text)||'[]';
     try{
@@ -2281,7 +2333,7 @@ function showToast(pl,briefing){
 
 async function getBriefing(pl){
   try{
-    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({__dash_key:DASH_KEY,model:'claude-sonnet-4-6',max_tokens:200,messages:[{role:'user',content:'Camichino STR synced. 2 sentences max. Status + top action. Occ 7d: '+pl.yourOcc7+'% vs '+pl.mktOcc7+'% market. 30d: '+pl.yourOcc30+'% vs '+pl.mktOcc30+'%. Rec $'+pl.recBase+', current $'+pl.priceBase+'. Be direct.'}]})});
+    var res=await fetch(PL_PROXY+'?action=anthropic&k='+DASH_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:200,messages:[{role:'user',content:'Camichino STR synced. 2 sentences max. Status + top action. Occ 7d: '+pl.yourOcc7+'% vs '+pl.mktOcc7+'% market. 30d: '+pl.yourOcc30+'% vs '+pl.mktOcc30+'%. Rec $'+pl.recBase+', current $'+pl.priceBase+'. Be direct.'}]})});
     var d=await res.json();return(d.content&&d.content[0]&&d.content[0].text)||'';
   }catch(e){return '';}
 }
@@ -2368,7 +2420,7 @@ async function runAdv(presetText){
     '\n- Brand: NO discounting. Protect ADR at all times.' +
     '\n\nFormat response with sections: HEADLINE, METRICS, OPPORTUNITIES, RISKS, ACTION ITEMS (tag [URGENT]/[THIS WEEK]/[THIS MONTH]).';
   try{
-    var res=await fetch(PL_PROXY+'?action=anthropic',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({__dash_key:DASH_KEY,model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:context+'\n\nQuestion: '+ta.value}]})});
+    var res=await fetch(PL_PROXY+'?action=anthropic&k='+DASH_KEY,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:context+'\n\nQuestion: '+ta.value}]})});
     var d=await res.json();
     var text=(d.content&&d.content[0]&&d.content[0].text)||'No response received.';
     if(out){out.innerHTML=renderAdvOutput(text);out.style.display='block';}
@@ -2427,7 +2479,6 @@ document.addEventListener('DOMContentLoaded', function(){
 
 
 /* ===================== SOURCES MODULE ===================== */
-var WORLD_CUP = ['2026-06-13','2026-06-16','2026-06-22','2026-06-25','2026-06-27','2026-06-30','2026-07-05','2026-07-19'];
 function srcDefaults(){return {links:[
   {id:'igbio',channel:'IG Bio',dest:'https://airbnb.com/h/Camichino',short:''},
   {id:'igstory',channel:'IG Stories',dest:'https://airbnb.com/h/Camichino',short:''},
@@ -2491,12 +2542,10 @@ function checkPromo(){
   var a=el('wl-date').value,b=el('wl-date2').value;var box=el('wl-result');
   if(!a){box.innerHTML='<div style="font-family:\'DM Sans\',sans-serif;font-size:12px;color:var(--taupe)">Pick a start date.</div>';return;}
   var days=dateRange(a,b);
-  var hitsWC=days.filter(function(d){return WORLD_CUP.indexOf(d)>=0;});
   var weekend=days.filter(function(d){var w=new Date(d+'T00:00:00').getDay();return w===5||w===6;});
   var col,icon,title,msg;
-  if(hitsWC.length){col='var(--ox)';icon='\u25cf';title='Blocked';msg='Overlaps a World Cup match date ('+hitsWC.join(', ')+'). This is peak demand. Hold full price.';}
-  else if(weekend.length){col='var(--warn)';icon='\u25cf';title='Caution';msg='Includes weekend nights ('+weekend.join(', ')+'). Weekends are peak. Run only if these are genuinely soft and unbooked close in.';}
-  else{col='var(--green)';icon='\u25cf';title='Safe to run';msg='No peak or World Cup dates in this range. Good candidate for a wishlist-notifying promotion on soft inventory.';}
+  if(weekend.length){col='var(--warn)';icon='\u25cf';title='Caution';msg='Includes weekend nights ('+weekend.join(', ')+'). Weekends are peak. Run only if these are genuinely soft and unbooked close in.';}
+  else{col='var(--green)';icon='\u25cf';title='Safe to run';msg='No peak dates in this range. Good candidate for a wishlist-notifying promotion on soft inventory.';}
   box.innerHTML='<div style="border:1px solid var(--border);border-left:3px solid '+col+';border-radius:8px;padding:12px 14px;background:#fff">'
     +'<div style="font-family:\'Tenor Sans\',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:'+col+';margin-bottom:4px">'+icon+' '+title+'</div>'
     +'<div style="font-family:\'DM Sans\',sans-serif;font-size:12px;color:var(--charcoal);line-height:1.6">'+msg+'</div></div>';
